@@ -81,7 +81,7 @@
 - HasItem: check if list has item
 - SplitListBySize: split list by size
 
-###RANDOM
+### RANDOM
 - NextInt32: returns a non-negative random integer
 - NextSingle: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 - NextDouble: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
