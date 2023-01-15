@@ -1,4 +1,4 @@
-# EXTENSION
+# YAMI AN NEPHILIM LIBRARY
 ## EXTENSION
 ### NUMERIC
 - Min: returns the smallest item in params
