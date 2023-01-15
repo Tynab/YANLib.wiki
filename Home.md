@@ -1,5 +1,7 @@
 # YAMI AN NEPHILIM LIBRARY
+
 ## EXTENSION
+
 ### NUMERIC
 - Min: returns the smallest item in params
 - Max: Returns the largest item in params
@@ -68,20 +70,25 @@
     - ParseDecimalMin: try parse string to decimal, if failed return min value
     - ParseDecimalMax: try parse string to decimal, if failed return max value
     - RandomNumberDecimal: generate random decimal number / generate random decimal number with max value / generate random decimal number with min and max value
+
 ### TEXT
 - String
     - HasValue: check if string has value
     - HasCharater: check if string has character
     - GetValue: get value of string, if string null return empty / get value of string, if string null return string default
+
 ### LIST
 - HasItem: check if list has item
 - SplitListBySize: split list by size
+
 ###RANDOM
 - NextInt32: returns a non-negative random integer
 - NextSingle: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 - NextDouble: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 - NextDecimal: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
+
 ## OTHER
+
 ### PASSWORD
 - Properties
     - SaltSize: int
