@@ -74,7 +74,9 @@
 ### TEXT
 - String
     - HasValue: check if string has value
+    - HasValues: check if strings has value
     - HasCharater: check if string has character
+    - HasCharaters: check if strings has character
     - GetValue: get value of string, if string null return empty / get value of string, if string null return string default
 
 ### LIST
@@ -86,6 +88,12 @@
 - NextSingle: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 - NextDouble: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 - NextDecimal: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
+
+### TASK
+- ProcessKiller: Kill all process with name
+
+### PROCESS
+- WaitAnyWithCondition: waits for any of the provided task objects to complete execution with condition
 
 ## OTHER
 
@@ -99,3 +107,5 @@
 - Methods
     - Hash: hash password
     - Verify: verify password
+    - IsValidPasswordStandard: check if password is valid (standard)
+    - IsValidPassword: check if password is valid (optional)
