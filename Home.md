@@ -89,10 +89,10 @@
 - NextDouble: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 - NextDecimal: returns a random floating-point number that is greater than or equal to 0.0, and less than 1.0
 
-### TASK
+### PROCESS
 - ProcessKiller: Kill all process with name
 
-### PROCESS
+### TASK
 - WaitAnyWithCondition: waits for any of the provided task objects to complete execution with condition
 
 ## OTHER
