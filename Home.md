@@ -1,8 +1,11 @@
 # YAMI AN NEPHILIM LIBRARY
 
 ## EXTENSION
+
 _> Flexible typeparam_
+
 _> Flexible input/output size_
+
 _> Flexible nullable and non-nullable_
 
 ### YANBool
