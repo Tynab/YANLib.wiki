@@ -37,11 +37,11 @@ _Flexible nullable and non-nullable_
 - DeserializeDuoCamelPriority (auto + speed up for CamelCase)
 
 ### YANModel
-- ChangeTimeZoneAllProperties
 - AllPropertiesNotDefault
 - AllPropertiesDefault
 - AnyPropertiesNotDefault
 - AnyPropertiesDefault
+- ChangeTimeZoneAllProperties
 
 ### YANNum
 - Min
