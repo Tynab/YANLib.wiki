@@ -2,11 +2,9 @@
 
 ## EXTENSION
 
-_> Flexible typeparam_
-
-_> Flexible input/output size_
-
-_> Flexible nullable and non-nullable_
+> Flexible typeparam
+> Flexible input/output size
+> Flexible nullable and non-nullable
 
 ### YANBool
 - GenerateRandomBool
