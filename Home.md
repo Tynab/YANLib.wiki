@@ -1,9 +1,9 @@
 # YAMI AN NEPHILIM LIBRARY
 
 ## EXTENSION
-_Flexible typeparam_
-_Flexible input/output size_
-_Flexible nullable and non-nullable_
+_Flexible typeparam
+Flexible input/output size
+Flexible nullable and non-nullable_
 
 ### YANBool
 - GenerateRandomBool
