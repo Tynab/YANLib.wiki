@@ -22,7 +22,6 @@ _Flexible nullable and non-nullable_
 ### YANEnumerable
 - ChunkBySize
 - Clean (null or empty)
-- CleanRef
 - ToListAsync
 
 ### YANFunc (demo)
@@ -104,25 +103,15 @@ _Flexible nullable and non-nullable_
 - ToLower
 - ToLowerRef
 - ToLowerInvariant
-- ToLowerInvariantRef
 - ToUpper
-- ToUpperRef
 - ToUpperInvariant
-- ToUpperInvariantRef
 - ToTitle
-- ToTitleRef
 - ToCapitalize
-- ToCapitalizeRef
 - CleanSpace
-- CleanSpaceRef
 - FormatName
-- FormatNameRef
 - FilterAlphabetic
-- FilterAlphabeticRef
 - FilterNumber
-- FilterNumberRef
 - FilterAlphanumeric
-- FilterAlphanumericRef
 - IsNull
 - IsNotNull
 - IsEmpty
