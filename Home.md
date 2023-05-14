@@ -21,19 +21,23 @@ _Flexible nullable and non-nullable_
 
 ### YANEnumerable
 - ChunkBySize
-- Clean (null or empty)
-- ToListAsync
-
-### YANFunc (demo)
+- Clean
+- IsEmptyOrNull
+- IsNotEmptyAndNull
+- AllEmptyOrNull
+- AnyEmptyOrNull
+- AllNotEmptyAndNull
+- AnyNotEmptyAndNull
 
 ### YANJson
 - Serialize
-- SerializeCamel
+- Serializes
+- CamelSerialize
+- CamelSerializes
+- StandardDeserialize
+- StandardDeserializes
 - Deserialize
-- DeserializeCamel
-- DeserializeStandard (auto)
-- DeserializeDuo (auto + speed up for PascalCase)
-- DeserializeDuoCamelPriority (auto + speed up for CamelCase)
+- Deserializes
 
 ### YANModel
 - AllPropertiesNotDefault
@@ -100,11 +104,6 @@ _Flexible nullable and non-nullable_
 - WhenAnyWithCondition
 
 ### YANText
-- ToLower
-- ToLowerRef
-- ToLowerInvariant
-- ToUpper
-- ToUpperInvariant
 - ToTitle
 - ToCapitalize
 - CleanSpace
@@ -112,29 +111,75 @@ _Flexible nullable and non-nullable_
 - FilterAlphabetic
 - FilterNumber
 - FilterAlphanumeric
-- IsNull
-- IsNotNull
 - IsEmpty
-- IsNotEmpty
-- IsNullOrEmpty
-- IsNotNullAndEmpty
+- AllEmpty
+- AnyEmpty
 - IsWhiteSpace
-- IsNotWhiteSpace
-- IsNullOrWhiteSpace
-- IsNotNullAndWhiteSpace
+- AllWhiteSpace
+- AnyWhiteSpace
+- IsWhiteSpaceOrNull
+- AllWhiteSpaceOrNull
+- AnyWhiteSpaceOrNull
 - IsAlphabetic
-- IsNotAlphabetic
+- AllAlphabetic
+- AnyAlphabetic
 - IsPunctuation
-- IsNotPunctuation
+- AllPunctuation
+- AnyPunctuation
 - IsNumber
-- IsNotNumber
-- Equals
-- NotEquals
+- AllNumber
+- AnyNumber
 - EqualsIgnoreCase
+- AllEqualsIgnoreCase
+- AnyEqualsIgnoreCase
+- IsNotEmpty
+- AllNotEmpty
+- AnyNotEmpty
+- IsNotWhiteSpace
+- AllNotWhiteSpace
+- AnyNotWhiteSpace
+- IsNotEmptyAndWhiteSpace
+- AllNotEmptyAndWhiteSpace
+- AnyNotEmptyAndWhiteSpace
+- IsNotAlphabetic
+- AllNotAlphabetic
+- AnyNotAlphabetic
+- IsNotPunctuation
+- AllNotPunctuation
+- AnyNotPunctuation
+- IsNotNumber
+- AllNotNumber
+- AnyNotNumber
 - NotEqualsIgnoreCase
+- AllNotEqualsIgnoreCase
+- AnyNotEqualsIgnoreCase
 - GetValue
 - GenerateRandomCharacter
-- GenerateRandomCharacters
+- ToLower
+- ToLowerInvariant
+- ToUpper
+- ToUpperInvariant
+- IsNull
+- AllNull
+- AnyNull
+- IsEmptyOrNull
+- AllEmptyOrNull
+- AnyEmptyOrNull
+- IsWhiteSpaceOrNull
+- AllWhiteSpaceOrNull
+- AnyWhiteSpaceOrNull
+- EqualsIgnoreCase
+- AllEqualsIgnoreCase
+- AnyEqualsIgnoreCase
+- IsNotNull
+- AllNotNull
+- AnyNotNull
+- IsNotEmptyAndNull
+- AllNotEmptyAndNull
+- AnyNotEmptyAndNull
+- IsNotWhiteSpaceAndNull
+- AllNotWhiteSpaceAndNull
+- AnyNotWhiteSpaceAndNull
 
 ## OTHER
 
