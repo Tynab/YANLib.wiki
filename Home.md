@@ -165,9 +165,6 @@ _Flexible nullable and non-nullable_
 - IsEmptyOrNull
 - AllEmptyOrNull
 - AnyEmptyOrNull
-- IsWhiteSpaceOrNull
-- AllWhiteSpaceOrNull
-- AnyWhiteSpaceOrNull
 - EqualsIgnoreCase
 - AllEqualsIgnoreCase
 - AnyEqualsIgnoreCase
