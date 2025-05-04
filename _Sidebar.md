@@ -26,16 +26,6 @@
 
 * [YANExpression](YANExpression)
 
-
-## Resources
-
-* [Getting Started](Getting-Started)
-* [API Reference](API-Reference)
-* [Examples](Examples)
-* [FAQ](FAQ)
-* [Contributing](Contributing)
-```
-
 The sidebar I've created organizes the YANLib components into logical categories:
 
 1. **Core Components** - Fundamental utilities for working with objects, unmanaged types, and text
