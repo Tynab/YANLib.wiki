@@ -1,4 +1,4 @@
-# YANRandom Component
+### YANRandom Component
 
 The `YANRandom` component is part of the YANLib library, providing a comprehensive set of utilities for generating random values of various types in .NET applications.
 
