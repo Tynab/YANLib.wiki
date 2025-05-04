@@ -1,4 +1,4 @@
-# YANProcess Component
+### YANProcess Component
 
 The `YANProcess` component is part of the YANLib library, providing a set of utility methods for process management and manipulation in .NET applications.
 
