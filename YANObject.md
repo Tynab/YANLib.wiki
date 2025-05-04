@@ -1,4 +1,4 @@
-# YANObject Component
+### YANObject Component
 
 The `YANObject` component is part of the YANLib library, providing a comprehensive set of utility methods for object manipulation, validation, and analysis.
 
