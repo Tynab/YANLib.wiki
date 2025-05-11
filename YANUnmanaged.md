@@ -72,6 +72,14 @@ IEnumerable<int> mixedResults = mixedInput.Parses<int>(42); // Returns [123, 42,
 IEnumerable<DateTime> dateResults = new[] { "2023-06-15", "2023-07-20" }.Parses<DateTime>();
 IEnumerable<DayOfWeek> enumResults = new[] { "Monday", "Tuesday" }.Parses<DayOfWeek>();
 IEnumerable<bool> boolResults = new[] { "true", "false" }.Parses<bool>();
+
+// Parse dictionary of objects to typed dictionary
+var dictInput = new Dictionary<object, object?> { { "1", "Value1" }, { "2", "Value2" } };
+Dictionary<int, string> dictResult = dictInput.Parses<int, string>(); // Returns {1: "Value1", 2: "Value2"}
+
+// Parse lookup of objects to typed lookup
+var lookupInput = items.ToLookup(item => (object?)item.Key, item => (object?)item.Value);
+ILookup<int, string> lookupResult = lookupInput.Parses<int, string>();
 ```
 
 ### Nullable Collection Parsing
@@ -90,6 +98,10 @@ IEnumerable<int?> mixedResults = mixedInput.Parses<int?>(); // Returns [123, nul
 // Handle null values
 var inputWithNull = new object[] { "123", null, "789" };
 IEnumerable<int?> resultsWithNull = inputWithNull.Parses<int?>(); // Returns [123, null, 789]
+
+// Parse lookup with nullable keys and values
+var lookupInput = items.ToLookup(item => (object?)item.Key, item => (object?)item.Value);
+ILookup<int?, string?> lookupResult = lookupInput.Parses<int, string>();
 ```
 
 ### Format Support
@@ -104,6 +116,53 @@ DateTime result = dateInput.Parse<DateTime>(default, "dd/MM/yyyy"); // Returns D
 // Parse collection of dates with specific format
 var dates = new object[] { "15/06/2023", "20/07/2023", "25/12/2023" };
 IEnumerable<DateTime> results = dates.Parses<DateTime>(default, "dd/MM/yyyy");
+```
+
+### Dictionary and Lookup Parsing
+
+Parse dictionaries and lookups with type conversion:
+
+```csharp
+// Parse dictionary with string keys to int keys
+var dictInput = new Dictionary<object, object?> 
+{
+    { "1", "Value1" },
+    { "2", "Value2" },
+    { "3", "Value3" }
+};
+
+Dictionary<int, string> dictResult = dictInput.Parses<int, string>();
+// Returns {1: "Value1", 2: "Value2", 3: "Value3"}
+
+// Parse dictionary with mixed key and value types
+var mixedDict = new Dictionary<object, object?> 
+{
+    { "1", 100 },
+    { 2, "200" },
+    { "3.5", 300 }
+};
+
+Dictionary<int, int> typedDict = mixedDict.Parses<int, int>();
+// Returns {1: 100, 2: 200, 3: 300}
+
+// Parse lookup with string keys to DateTime keys
+var lookupInput = items.ToLookup(
+    item => (object?)item.DateString,
+    item => (object?)item.Value
+);
+
+ILookup<DateTime?, string?> dateLookup = lookupInput.Parses<DateTime, string>();
+
+// Parse lookup with multiple values per key
+var multiLookup = new[] 
+{
+    ("1", "Value1"),
+    ("1", "Value2"),
+    ("2", "Value3")
+}.ToLookup(item => (object?)item.Item1, item => (object?)item.Item2);
+
+ILookup<int?, string?> typedLookup = multiLookup.Parses<int, string>();
+// Returns a lookup with keys 1 and 2, where key 1 has values ["Value1", "Value2"]
 ```
 
 
@@ -143,9 +202,13 @@ public class DataImporter
 public class Product
 {
     public int Id { get; set; }
+
     public string Name { get; set; } = string.Empty;
+
     public decimal Price { get; set; }
+
     public bool IsAvailable { get; set; }
+
     public DateTime CreatedDate { get; set; }
 }
 ```
@@ -230,9 +293,13 @@ public class CsvProcessor
 public class SalesRecord
 {
     public int OrderId { get; set; }
+
     public int ProductId { get; set; }
+
     public int Quantity { get; set; }
+
     public decimal UnitPrice { get; set; }
+
     public DateTime OrderDate { get; set; }
 }
 ```
@@ -283,8 +350,11 @@ public class ApiClient
 public class ApiResponse<T>
 {
     public bool Success { get; set; }
+
     public T? Data { get; set; }
+
     public string? Error { get; set; }
+
     public DateTime Timestamp { get; set; }
 }
 ```
@@ -316,10 +386,75 @@ public class FormProcessor
 public class UserProfile
 {
     public int UserId { get; set; }
+
     public string Name { get; set; } = string.Empty;
+
     public DateTime? BirthDate { get; set; }
+
     public IEnumerable<int> PreferredCategories { get; set; } = Enumerable.Empty<int>();
+    
     public bool IsSubscribed { get; set; }
+}
+```
+
+### Data Grouping and Aggregation
+
+```csharp
+public class DataAnalyzer
+{
+    public Dictionary<TKey, List<TValue>> GroupData<TKey, TValue>(
+        IEnumerable<Dictionary<string, object>> rawData,
+        string keyField,
+        string valueField) where TKey : unmanaged
+    {
+        var lookup = rawData
+            .Where(item => item.ContainsKey(keyField) && item.ContainsKey(valueField))
+            .ToLookup(
+                item => item[keyField],
+                item => item[valueField]
+            );
+            
+        var typedLookup = lookup.Parses<TKey, TValue>();
+        
+        // Convert ILookup to Dictionary<TKey, List<TValue>>
+        return typedLookup.ToDictionary(
+            group => group.Key,
+            group => group.ToList()
+        );
+    }
+    
+    public Dictionary<string, object> CalculateStatistics(IEnumerable<SalesRecord> sales)
+    {
+        // Group sales by product
+        var salesByProduct = sales
+            .ToLookup(s => s.ProductId, s => s)
+            .ToDictionary(
+                group => group.Key,
+                group => new
+                {
+                    TotalQuantity = group.Sum(s => s.Quantity),
+                    TotalRevenue = group.Sum(s => s.Quantity * s.UnitPrice),
+                    AveragePrice = group.Average(s => s.UnitPrice)
+                }
+            );
+            
+        // Group sales by month
+        var salesByMonth = sales
+            .ToLookup(s => s.OrderDate.ToString("yyyy-MM"), s => s)
+            .ToDictionary(
+                group => group.Key,
+                group => group.Sum(s => s.Quantity * s.UnitPrice)
+            );
+            
+        return new Dictionary<string, object>
+        {
+            ["salesByProduct"] = salesByProduct,
+            ["salesByMonth"] = salesByMonth,
+            ["totalRevenue"] = sales.Sum(s => s.Quantity * s.UnitPrice),
+            ["averageOrderValue"] = sales.GroupBy(s => s.OrderId)
+                .Average(order => order.Sum(s => s.Quantity * s.UnitPrice))
+        };
+    }
 }
 ```
 
@@ -333,3 +468,6 @@ public class UserProfile
 - Case-insensitive parsing is supported for enums
 - All methods are implemented as extension methods for easy chaining
 - Empty strings and whitespace are treated as invalid inputs
+- Dictionary parsing handles key collisions by throwing an ArgumentException
+- Lookup parsing preserves multiple values for the same key
+- For large collections (1000+ elements), parallel processing is used for better performance
