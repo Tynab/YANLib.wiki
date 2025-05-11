@@ -1,273 +1,364 @@
 ### YANText Component
 
-The `YANText` component is part of the YANLib library, providing a comprehensive set of extension methods for text manipulation, validation, and transformation in .NET applications.
+The `YANText` component is part of the YANLib library, providing a comprehensive set of utilities for text manipulation, character operations, and string validation in .NET applications.
 
 
 ## Overview
 
-YANText offers an extensive collection of extension methods for working with strings and characters, both individually and in collections. It provides convenient ways to perform common text operations like case conversion, whitespace handling, character filtering, and validation with built-in null safety.
+YANText offers a rich set of extension methods for working with text data, including string validation, case conversion, character type checking, and text formatting. It provides a fluent API for both individual strings and collections of strings, with special handling for null values and empty strings.
 
 
 ## Key Features
 
-### String Manipulation
-
-Transform strings with ease:
-
-```csharp
-// Title case conversion
-"hello world".Title(); // Returns "Hello World"
-
-// Capitalize first letter only
-"hello world".Capitalize(); // Returns "Hello world"
-
-// Clean whitespace (trim and normalize)
-"  hello  world  ".CleanSpace(); // Returns "hello world"
-
-// Format names
-"john.doe".FormatName(); // Returns "John Doe"
-
-// Filter characters
-"abc123!@#".FilterAlphabetic(); // Returns "abc"
-"abc123!@#".FilterNumber(); // Returns "123"
-"abc123!@#".FilterAlphanumeric(); // Returns "abc123"
-```
-
 ### String Validation
 
-Check string properties with null safety:
+Check if strings are null, empty, or contain only whitespace:
 
 ```csharp
-// Null or empty checking
-string? nullString = null;
-nullString.IsNullEmpty(); // Returns true
-"".IsNullEmpty(); // Returns true
-"hello".IsNullEmpty(); // Returns false
+// Check if a string is null or empty
+string? text = null;
+bool isNullEmpty = text.IsNullEmpty(); // Returns true
 
-// Null or whitespace checking
-"   ".IsNullWhiteSpace(); // Returns true
-"hello".IsNullWhiteSpace(); // Returns false
+// Check if a string is not null and not empty
+string text2 = "Hello";
+bool isNotNullEmpty = text2.IsNotNullEmpty(); // Returns true
 
-// Case-insensitive comparison
-"hello".EqualsIgnoreCase("HELLO"); // Returns true
-"hello".NotEqualsIgnoreCase("world"); // Returns true
+// Check if a string is null, empty, or whitespace
+string text3 = "   ";
+bool isNullWhiteSpace = text3.IsNullWhiteSpace(); // Returns true
+
+// Check if a string is not null, not empty, and not whitespace
+string text4 = "Hello";
+bool isNotNullWhiteSpace = text4.IsNotNullWhiteSpace(); // Returns true
 ```
 
 ### Case Conversion
 
-Convert string case with null safety:
+Convert strings to different cases:
 
 ```csharp
-// Lowercase conversion
-"HELLO".Lower(); // Returns "hello"
-"HELLO".LowerInvariant(); // Returns "hello" (culture-invariant)
+// Convert to lowercase
+string text = "HELLO WORLD";
+string lower = text.Lower(); // Returns "hello world"
 
-// Uppercase conversion
-"hello".Upper(); // Returns "HELLO"
-"hello".UpperInvariant(); // Returns "HELLO" (culture-invariant)
+// Convert to uppercase
+string text2 = "hello world";
+string upper = text2.Upper(); // Returns "HELLO WORLD"
+
+// Convert to title case
+string text3 = "hello world";
+string title = text3.Title(); // Returns "Hello World"
+
+// Capitalize the first letter
+string text4 = "hello world";
+string capitalized = text4.Capitalize(); // Returns "Hello world"
 ```
 
-### Character Operations
+### Character Type Checking
 
-Work with individual characters:
+Check character types and properties:
 
 ```csharp
-// Empty checking
-default(char).IsEmpty(); // Returns true
-'a'.IsEmpty(); // Returns false
+// Check if a character is alphabetic
+char c = 'A';
+bool isAlphabetic = c.IsAlphabetic(); // Returns true
 
-// Whitespace checking
-' '.IsWhiteSpace(); // Returns true
-'a'.IsWhiteSpace(); // Returns false
+// Check if a character is numeric
+char c2 = '5';
+bool isNumber = c2.IsNumber(); // Returns true
 
-// Character type checking
-'a'.IsAlphabetic(); // Returns true
-'5'.IsNumber(); // Returns true
-'a'.IsAlphanumeric(); // Returns true
-'.'.IsPunctuation(); // Returns true
+// Check if a character is alphanumeric
+char c3 = 'A';
+bool isAlphanumeric = c3.IsAlphanumeric(); // Returns true
 
-// Case checking and conversion
-'a'.IsLower(); // Returns true
-'A'.IsUpper(); // Returns true
-'A'.Lower(); // Returns 'a'
-'a'.Upper(); // Returns 'A'
+// Check if a character is punctuation
+char c4 = '.';
+bool isPunctuation = c4.IsPunctuation(); // Returns true
+
+// Check if a character is whitespace
+char c5 = ' ';
+bool isWhiteSpace = c5.IsWhiteSpace(); // Returns true
+```
+
+### Text Formatting
+
+Format and clean text:
+
+```csharp
+// Clean extra whitespace
+string text = "  hello   world  ";
+string cleaned = text.CleanSpace(); // Returns "hello world"
+
+// Format a name
+string name = "john.doe";
+string formatted = name.FormatName(); // Returns "John Doe"
+
+// Filter to keep only alphabetic characters
+string text2 = "abc123!@#";
+string alphabetic = text2.FilterAlphabetic(); // Returns "abc"
+
+// Filter to keep only numeric characters
+string text3 = "abc123!@#";
+string numeric = text3.FilterNumber(); // Returns "123"
+
+// Filter to keep only alphanumeric characters
+string text4 = "abc123!@#";
+string alphanumeric = text4.FilterAlphanumeric(); // Returns "abc123"
 ```
 
 ### Collection Operations
 
-Process collections of strings or characters:
+Work with collections of strings or characters:
 
 ```csharp
-// Check if all strings in a collection are null
-new string?[] { null, null }.AllNull(); // Returns true
+// Check if all strings in a collection are null or empty
+IEnumerable<string?> strings = [null, "", "hello"];
+bool allNullEmpty = strings.AllNullEmpty(); // Returns false
 
-// Check if any strings in a collection are null or empty
-new string?[] { "hello", null }.AnyNullEmpty(); // Returns true
-
-// Check if all strings in a collection are equal (case-insensitive)
-new string?[] { "hello", "HELLO" }.AllEqualsIgnoreCase(); // Returns true
+// Check if any string in a collection is null or empty
+bool anyNullEmpty = strings.AnyNullEmpty(); // Returns true
 
 // Convert all strings in a collection to lowercase
-var strings = new List<string?> { "HELLO", "WORLD" };
-strings.Lower(); // Modifies list to ["hello", "world"]
+List<string> texts = ["HELLO", "WORLD"];
+texts.Lower(); // Modifies the list in-place to ["hello", "world"]
 
-// Get a new collection with all strings in lowercase
-var lowerStrings = new[] { "HELLO", "WORLD" }.Lowers(); // Returns ["hello", "world"]
+// Get a new collection with all strings converted to uppercase
+IEnumerable<string> upperTexts = texts.Uppers(); // Returns ["HELLO", "WORLD"]
 
-// Apply text operations to collections
-new[] { "hello world", "GOOD MORNING" }.Titles(); // Returns ["Hello World", "Good Morning"]
-new[] { "  hello  world  ", " GOOD  MORNING " }.CleanSpaces(); // Returns ["hello world", "GOOD MORNING"]
+// Format all strings in a collection as names
+List<string> names = ["john.doe", "jane.smith"];
+names.FormatName(); // Modifies the list in-place to ["John Doe", "Jane Smith"]
 ```
 
-### Nullable Character Support
+### Character Comparison
 
-Work safely with nullable characters:
+Compare characters with case insensitivity:
 
 ```csharp
-// Null checking
-char? nullChar = null;
+// Check if two characters are equal, ignoring case
+char a = 'a';
+char b = 'A';
+bool areEqual = a.EqualsIgnoreCase(b); // Returns true
 
-nullChar.IsNullEmpty(); // Returns true
+// Check if two characters are not equal, ignoring case
+char c = 'a';
+char d = 'b';
+bool areNotEqual = c.NotEqualsIgnoreCase(d); // Returns true
 
-// Character type checking with null safety
-char? c = 'a';
-
-c.IsAlphabetic(); // Returns true
-nullChar.IsAlphabetic(); // Returns false
-
-// Case conversion with null safety
-char? upper = 'A';
-
-upper.Lower(); // Returns 'a'
-nullChar.Lower(); // Returns null
+// Check if all characters in a collection are equal, ignoring case
+IEnumerable<char> chars = ['a', 'A', 'a'];
+bool allEqual = chars.AllEqualsIgnoreCase(); // Returns true
 ```
 
 
 ## Usage Examples
 
-### Text Formatting
+### Text Validation and Cleaning
 
 ```csharp
-public class TextFormatter
+public class TextValidator
 {
-    public string FormatUserInput(string? input)
+    public bool IsValidInput(string? input)
+    {
+        // Check if input is not null, not empty, and not just whitespace
+        if (input.IsNullWhiteSpace())
+        {
+            return false;
+        }
+        
+        // Clean extra whitespace
+        var cleaned = input.CleanSpace();
+        
+        // Check minimum length after cleaning
+        if (cleaned.Length < 3)
+        {
+            return false;
+        }
+        
+        // Check if it contains at least one letter
+        return cleaned.ToCharArray().AnyAlphabetic();
+    }
+    
+    public string? NormalizeInput(string? input)
     {
         if (input.IsNullWhiteSpace())
         {
-            return string.Empty;
+            return null;
         }
-
-        // Clean up whitespace and capitalize
-        return input.CleanSpace().Capitalize();
+        
+        // Clean whitespace and convert to lowercase
+        return input.CleanSpace().Lower();
     }
+}
+```
 
-    public string FormatUserName(string? firstName, string? lastName)
+### Name Formatting
+
+```csharp
+public class NameFormatter
+{
+    public string? FormatFullName(string? firstName, string? lastName)
     {
-        // Format and combine names
+        // Check if both names are provided
+        if (firstName.IsNullWhiteSpace() || lastName.IsNullWhiteSpace())
+        {
+            return null;
+        }
+        
+        // Format each name and combine
         var formattedFirst = firstName.FormatName();
         var formattedLast = lastName.FormatName();
-
-        if (formattedFirst.IsNullWhiteSpace() && formattedLast.IsNullWhiteSpace())
+        
+        return $"{formattedFirst} {formattedLast}";
+    }
+    
+    public List<string> FormatNameList(IEnumerable<string?> names)
+    {
+        // Filter out null or whitespace names
+        var validNames = names.Where(name => name.IsNotNullWhiteSpace()).ToList();
+        
+        // Format all names
+        validNames.FormatName();
+        
+        return validNames;
+    }
+    
+    public string? ExtractInitials(string? fullName)
+    {
+        if (fullName.IsNullWhiteSpace())
         {
-            return string.Empty;
+            return null;
         }
-        else if (formattedFirst.IsNullWhiteSpace())
-        {
-            return formattedLast;
-        }
-        else if (formattedLast.IsNullWhiteSpace())
-        {
-            return formattedFirst;
-        }
-        else
-        {
-            return $"{formattedFirst} {formattedLast}";
-        }
+        
+        // Clean and split the name
+        var parts = fullName.CleanSpace().Split(' ');
+        
+        // Extract first letter of each part
+        var initials = parts
+            .Where(part => part.IsNotNullEmpty())
+            .Select(part => part[0])
+            .ToArray();
+        
+        // Convert to uppercase and join
+        return new string(initials).Upper();
     }
 }
 ```
 
-### Input Validation
+### Input Filtering
 
 ```csharp
-public class InputValidator
+public class InputFilter
 {
-    public bool IsValidUsername(string? username)
+    public string? GetNumericOnly(string? input)
     {
-        // Check if username is not null or whitespace
-        if (username.IsNullWhiteSpace())
+        if (input.IsNullEmpty())
         {
-            return false;
+            return input;
         }
-
-        // Check if username contains only alphanumeric characters
-        return username == username.FilterAlphanumeric();
+        
+        return input.FilterNumber();
     }
-
-    public bool IsValidPhoneNumber(string? phoneNumber)
+    
+    public string? GetAlphabeticOnly(string? input)
     {
-        // Check if phone number is not null or whitespace
-        if (phoneNumber.IsNullWhiteSpace())
+        if (input.IsNullEmpty())
         {
-            return false;
+            return input;
         }
-
-        // Extract only the digits
-        var digits = phoneNumber.FilterNumber();
-
-        // Check if we have the right number of digits
-        return digits.Length >= 10;
+        
+        return input.FilterAlphabetic();
     }
-}
-```
-
-### Text Processing
-
-```csharp
-public class TextProcessor
-{
-    public IEnumerable<string> ProcessTextLines(IEnumerable<string?> lines)
+    
+    public string? GetAlphanumericOnly(string? input)
     {
-        // Skip null or whitespace lines
-        var validLines = lines.Where(line => line.IsNotNullWhiteSpace());
-
-        // Clean whitespace and convert to title case
-        return validLines.Select(line => line.CleanSpace().Title());
+        if (input.IsNullEmpty())
+        {
+            return input;
+        }
+        
+        return input.FilterAlphanumeric();
     }
-
-    public string ExtractLettersAndNumbers(string? input)
+    
+    public bool IsValidPhoneNumber(string? input)
     {
         if (input.IsNullWhiteSpace())
         {
-            return string.Empty;
+            return false;
         }
-
-        // Extract only alphanumeric characters
-        return input.FilterAlphanumeric();
+        
+        // Extract only numeric characters
+        var numeric = input.FilterNumber();
+        
+        // Check if it has a valid length for a phone number
+        return numeric.Length >= 10 && numeric.Length <= 15;
+    }
+    
+    public bool IsValidEmail(string? input)
+    {
+        if (input.IsNullWhiteSpace())
+        {
+            return false;
+        }
+        
+        // Basic email validation
+        return input.Contains('@') && input.Contains('.');
     }
 }
 ```
 
-### Case-Insensitive Comparison
+### Case Conversion
 
 ```csharp
-public class TextComparer
+public class TextTransformer
 {
-    public bool AreAllStringsEqual(IEnumerable<string?> strings)
+    public string? ToTitleCase(string? input)
     {
-        // Check if all strings are equal, ignoring case
-        return strings.AllEqualsIgnoreCase();
-    }
-
-    public bool ContainsCaseInsensitive(IEnumerable<string?> collection, string? value)
-    {
-        if (collection == null || value.IsNullEmpty())
+        if (input.IsNullWhiteSpace())
         {
-            return false;
+            return input;
         }
-
-        // Check if any string in the collection equals the value, ignoring case
-        return collection.Any(item => item.EqualsIgnoreCase(value));
+        
+        return input.Title();
+    }
+    
+    public string? ToSentenceCase(string? input)
+    {
+        if (input.IsNullWhiteSpace())
+        {
+            return input;
+        }
+        
+        // First clean the input
+        var cleaned = input.CleanSpace();
+        
+        // Then capitalize the first letter
+        return cleaned.Capitalize();
+    }
+    
+    public List<string> NormalizeList(IEnumerable<string?> inputs)
+    {
+        // Filter out null or empty strings
+        var validInputs = inputs
+            .Where(input => input.IsNotNullEmpty())
+            .Select(input => input.CleanSpace())
+            .ToList();
+        
+        // Convert all to lowercase
+        validInputs.Lower();
+        
+        return validInputs;
+    }
+    
+    public string? FormatTitle(string? title)
+    {
+        if (title.IsNullWhiteSpace())
+        {
+            return null;
+        }
+        
+        // Clean whitespace and convert to title case
+        return title.CleanSpace().Title();
     }
 }
 ```
@@ -277,98 +368,130 @@ public class TextComparer
 ```csharp
 public class CharacterAnalyzer
 {
-    public bool IsPasswordComplex(string? password)
+    public bool ContainsOnlyLetters(string? input)
     {
-        if (password.IsNullWhiteSpace())
+        if (input.IsNullEmpty())
         {
             return false;
         }
-
-        // Check if password contains at least one uppercase letter
-        bool hasUppercase = password.Any(c => c.IsUpper());
-
-        // Check if password contains at least one lowercase letter
-        bool hasLowercase = password.Any(c => c.IsLower());
-
-        // Check if password contains at least one number
-        bool hasNumber = password.Any(c => c.IsNumber());
-
-        // Check if password contains at least one special character
-        bool hasSpecial = password.Any(c => c.IsNotAlphanumeric());
-
-        return hasUppercase && hasLowercase && hasNumber && hasSpecial;
+        
+        return input.ToCharArray().AllAlphabetic();
     }
-
-    public Dictionary<string, int> CountCharacterTypes(string? input)
+    
+    public bool ContainsOnlyDigits(string? input)
     {
-        var result = new Dictionary<string, int>
-        {
-            ["Uppercase"] = 0,
-            ["Lowercase"] = 0,
-            ["Digits"] = 0,
-            ["Punctuation"] = 0,
-            ["Whitespace"] = 0,
-            ["Other"] = 0
-        };
-
         if (input.IsNullEmpty())
         {
-            return result;
+            return false;
         }
-
-        foreach (var c in input)
+        
+        return input.ToCharArray().AllNumber();
+    }
+    
+    public bool ContainsOnlyAlphanumeric(string? input)
+    {
+        if (input.IsNullEmpty())
         {
-            if (c.IsUpper())
-                result["Uppercase"]++;
-            else if (c.IsLower())
-                result["Lowercase"]++;
-            else if (c.IsNumber())
-                result["Digits"]++;
-            else if (c.IsPunctuation())
-                result["Punctuation"]++;
-            else if (c.IsWhiteSpace())
-                result["Whitespace"]++;
-            else
-                result["Other"]++;
+            return false;
         }
-
-        return result;
+        
+        return input.ToCharArray().AllAlphanumeric();
+    }
+    
+    public bool ContainsPunctuation(string? input)
+    {
+        if (input.IsNullEmpty())
+        {
+            return false;
+        }
+        
+        return input.ToCharArray().AnyPunctuation();
+    }
+    
+    public Dictionary<string, int> AnalyzeText(string? input)
+    {
+        if (input.IsNullWhiteSpace())
+        {
+            return new Dictionary<string, int>();
+        }
+        
+        var chars = input.ToCharArray();
+        
+        return new Dictionary<string, int>
+        {
+            ["Letters"] = chars.Count(c => c.IsAlphabetic()),
+            ["Digits"] = chars.Count(c => c.IsNumber()),
+            ["Punctuation"] = chars.Count(c => c.IsPunctuation()),
+            ["Whitespace"] = chars.Count(c => c.IsWhiteSpace()),
+            ["Uppercase"] = chars.Count(c => c.IsUpper()),
+            ["Lowercase"] = chars.Count(c => c.IsLower())
+        };
     }
 }
 ```
 
-### Batch Text Processing
+### Collection Processing
 
 ```csharp
-public class BatchTextProcessor
+public class CollectionProcessor
 {
-    public List<string> NormalizeNames(List<string?> names)
+    public List<string> FilterValidInputs(IEnumerable<string?> inputs)
     {
-        // Remove null or empty names
-        var validNames = names.Where(name => name.IsNotNullEmpty()).ToList();
-
+        // Keep only non-null, non-whitespace strings
+        return inputs
+            .Where(input => input.IsNotNullWhiteSpace())
+            .Select(input => input.CleanSpace())
+            .ToList();
+    }
+    
+    public bool AreAllInputsValid(IEnumerable<string?> inputs)
+    {
+        // Check if all inputs are not null, not empty, and not whitespace
+        return inputs.AllNotNullWhiteSpace();
+    }
+    
+    public bool AreAllInputsEqual(IEnumerable<string?> inputs)
+    {
+        // Check if all inputs are equal, ignoring case
+        return inputs.AllEqualsIgnoreCase();
+    }
+    
+    public List<string> NormalizeNames(IEnumerable<string?> names)
+    {
+        // Filter out invalid names
+        var validNames = names
+            .Where(name => name.IsNotNullWhiteSpace())
+            .ToList();
+        
         // Format all names
         validNames.FormatName();
-
+        
         return validNames;
     }
-
-    public List<string> ExtractDigitsFromTexts(List<string?> texts)
+    
+    public List<string> ExtractNumbers(IEnumerable<string?> inputs)
     {
-        // Filter out null or empty texts
-        var validTexts = texts.Where(text => text.IsNotNullEmpty()).ToList();
-
-        // Extract only digits from each text
-        return validTexts.Select(text => text.FilterNumber()).ToList();
+        // Filter out invalid inputs
+        var validInputs = inputs
+            .Where(input => input.IsNotNullEmpty())
+            .ToList();
+        
+        // Extract only numeric characters from each input
+        validInputs.FilterNumber();
+        
+        // Remove empty results
+        return validInputs.Where(input => input.IsNotNullEmpty()).ToList();
     }
 }
 ```
+
 
 ## Implementation Notes
 
-- All methods handle null values gracefully, avoiding NullReferenceExceptions
-- String operations preserve null values in collections
-- Case conversion methods have both culture-specific and culture-invariant versions
-- Collection operations have both in-place (modifying) and non-modifying versions
-- Character operations support both regular and nullable characters
-- All methods are implemented as extension methods for easy chaining
+- All methods handle null values gracefully, typically returning `false` for validation methods when the input is null
+- String extension methods are designed to be chainable, allowing for fluent API usage
+- Collection methods have overloads for both `IEnumerable<T>` and array parameters
+- Methods that modify collections in-place are provided for `List<T>` types, while functional variants return new `IEnumerable<T>` instances
+- For large collections (over 1000 items), parallel processing is used for better performance
+- Case conversion methods respect the current culture by default, with invariant culture variants available
+- Character type checking methods use the .NET Framework's built-in Unicode character categories
