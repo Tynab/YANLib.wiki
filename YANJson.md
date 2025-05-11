@@ -66,6 +66,7 @@ var jsonStrings = new[]
     "{\"id\":1,\"name\":\"John Doe\"}",
     "{\"id\":2,\"name\":\"Jane Smith\"}"
 };
+
 IEnumerable<Person> people = jsonStrings.Deserializes<Person>();
 
 // Deserialize a collection of JSON byte arrays to objects
@@ -99,8 +100,10 @@ Work with non-generic collections:
 ```csharp
 // Serialize a non-generic collection
 ArrayList peopleList = new ArrayList();
+
 peopleList.Add(new Person { Id = 1, Name = "John Doe" });
 peopleList.Add(new Person { Id = 2, Name = "Jane Smith" });
+
 IEnumerable<string> jsonStrings = peopleList.Serializes();
 ```
 
@@ -274,6 +277,7 @@ public class ApiClient
         var jsonBytes = data.SerializeToBytes();
         var content = new ByteArrayContent(jsonBytes);
         content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+        
         var response = await _httpClient.PostAsync(url, content);
 
         return response.IsSuccessStatusCode;
