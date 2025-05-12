@@ -1,434 +1,254 @@
-### YANJson Component
-
-The `YANJson` component is part of the YANLib library, providing a comprehensive set of utilities for JSON serialization and deserialization in .NET applications.
+### YANJson - JSON Serialization Utility Library
 
 
 ## Overview
 
-YANJson offers a rich set of extension methods for converting objects to and from JSON format, supporting both string and byte array representations. It provides a fluent API for both individual objects and collections, with special handling for null values and error conditions.
+`YANJson` is a comprehensive utility library that provides extension methods for JSON serialization and deserialization in C# applications. It offers a simplified API for converting objects to and from JSON format, with support for both single objects and collections, and handles both string and byte array representations.
 
 
-## Key Features
+## Features
 
-### Object Serialization
+The library is organized into several functional categories:
 
-Convert objects to JSON strings or byte arrays:
+### Single Object Operations
+
+- **Object Serialization**: Convert objects to JSON strings or byte arrays
+- **Object Deserialization**: Convert JSON strings or byte arrays to strongly-typed objects
+- **Default Formatting**: Automatic camel case property naming for serialization
+- **Error Handling**: Graceful handling of serialization/deserialization errors
+
+### Collection Operations
+
+- **Collection Serialization**: Convert collections of objects to JSON strings or byte arrays
+- **Collection Deserialization**: Convert collections of JSON strings or byte arrays to strongly-typed objects
+- **Generic Collection Support**: Type-specific processing for generic collections
+- **Non-Generic Collection Support**: Support for legacy `IEnumerable` collections
+
+### Performance Optimizations
+
+- **Byte Array Support**: Direct serialization to/from UTF-8 encoded byte arrays for better performance
+- **Parallel Processing**: Automatic parallel processing for large collections (1000+ elements)
+- **Default Options Caching**: Reuse of common serialization/deserialization options
+
+
+## Usage Examples
+
+### Single Object Operations
 
 ```csharp
 // Serialize an object to a JSON string
 var person = new Person { Id = 1, Name = "John Doe" };
-string json = person.Serialize(); // Returns {"id":1,"name":"John Doe"}
+string json = person.Serialize();
+// Result: {"id":1,"name":"John Doe"}
 
-// Serialize an object to a UTF-8 encoded byte array
+// Serialize with custom options
+var options = new JsonSerializerOptions
+{
+    PropertyNamingPolicy = null, // Use original property names
+    WriteIndented = true // Format with indentation
+};
+
+string prettyJson = person.Serialize(options);
+// Result:
+// {
+//   "Id": 1,
+//   "Name": "John Doe"
+// }
+
+// Serialize to UTF-8 byte array (more efficient for APIs)
 byte[] jsonBytes = person.SerializeToBytes();
+
+// Deserialize from JSON string
+string personJson = "{\"id\":1,\"name\":\"John Doe\"}";
+Person? deserializedPerson = personJson.Deserialize<Person>();
+// Result: Person { Id = 1, Name = "John Doe" }
+
+// Deserialize with case-insensitive property matching
+string differentCaseJson = "{\"ID\":1,\"NAME\":\"John Doe\"}";
+Person? caseInsensitivePerson = differentCaseJson.Deserialize<Person>();
+// Result: Person { Id = 1, Name = "John Doe" }
+
+// Deserialize from UTF-8 byte array
+byte[] personJsonBytes = Encoding.UTF8.GetBytes("{\"id\":1,\"name\":\"John Doe\"}");
+Person? byteDeserializedPerson = personJsonBytes.DeserializeFromBytes<Person>();
+// Result: Person { Id = 1, Name = "John Doe" }
+
+// Graceful error handling
+string invalidJson = "{invalid json}";
+Person? nullResult = invalidJson.Deserialize<Person>(); // Returns null instead of throwing
 ```
 
-### Object Deserialization
-
-Convert JSON strings or byte arrays back to objects:
-
-```csharp
-// Deserialize a JSON string to an object
-string json = "{\"id\":1,\"name\":\"John Doe\"}";
-Person person = json.Deserialize<Person>(); // Returns Person { Id = 1, Name = "John Doe" }
-
-// Deserialize a UTF-8 encoded byte array to an object
-byte[] jsonBytes = Encoding.UTF8.GetBytes("{\"id\":1,\"name\":\"John Doe\"}");
-Person person = jsonBytes.DeserializeFromBytes<Person>();
-```
-
-### Collection Serialization
-
-Convert collections of objects to collections of JSON strings or byte arrays:
+### Collection Operations
 
 ```csharp
 // Serialize a collection of objects to JSON strings
 var people = new List<Person>
 {
     new Person { Id = 1, Name = "John Doe" },
+    new Person { Id = 2, Name = "Jane Smith" },
+    new Person { Id = 3, Name = "Bob Johnson" }
+};
+
+IEnumerable<string?>? jsonStrings = people.Serializes();
+// Result: ["{"id":1,"name":"John Doe"}", "{"id":2,"name":"Jane Smith"}", "{"id":3,"name":"Bob Johnson"}"]
+
+// Serialize a collection to byte arrays
+IEnumerable<byte[]?>? jsonByteArrays = people.SerializesToBytes();
+
+// Serialize with params syntax
+IEnumerable<string?>? moreJsonStrings = YANJson.Serializes(
+    new Person { Id = 1, Name = "John Doe" },
+    new Person { Id = 2, Name = "Jane Smith" }
+);
+
+// Serialize non-generic collections
+System.Collections.ArrayList legacyList = new()
+{
+    new Person { Id = 1, Name = "John Doe" },
     new Person { Id = 2, Name = "Jane Smith" }
 };
 
-IEnumerable<string> jsonStrings = people.Serializes();
+IEnumerable<string?>? legacyJsonStrings = legacyList.Serializes();
 
-// Serialize a collection of objects to JSON byte arrays
-IEnumerable<byte[]> jsonByteArrays = people.SerializesToBytes();
-```
-
-### Collection Deserialization
-
-Convert collections of JSON strings or byte arrays back to collections of objects:
-
-```csharp
-// Deserialize a collection of JSON strings to objects
-var jsonStrings = new[]
+// Deserialize a collection of JSON strings
+var jsonCollection = new string?[]
 {
     "{\"id\":1,\"name\":\"John Doe\"}",
-    "{\"id\":2,\"name\":\"Jane Smith\"}"
+    "{\"id\":2,\"name\":\"Jane Smith\"}",
+    null, // Handles null values gracefully
+    "{\"id\":3,\"name\":\"Bob Johnson\"}"
 };
 
-IEnumerable<Person> people = jsonStrings.Deserializes<Person>();
+IEnumerable<Person?>? deserializedPeople = jsonCollection.Deserializes<Person>();
+// Result: [Person { Id = 1, Name = "John Doe" }, Person { Id = 2, Name = "Jane Smith" }, null, Person { Id = 3, Name = "Bob Johnson" }]
 
-// Deserialize a collection of JSON byte arrays to objects
-var jsonByteArrays = new[]
+// Deserialize with params syntax
+IEnumerable<Person?>? morePeople = YANJson.Deserializes<Person>(
+    "{\"id\":1,\"name\":\"John Doe\"}",
+    "{\"id\":2,\"name\":\"Jane Smith\"}"
+);
+
+// Deserialize from byte arrays
+var byteArrayCollection = new byte[]?[]
 {
     Encoding.UTF8.GetBytes("{\"id\":1,\"name\":\"John Doe\"}"),
-    Encoding.UTF8.GetBytes("{\"id\":2,\"name\":\"Jane Smith\"}")
+    Encoding.UTF8.GetBytes("{\"id\":2,\"name\":\"Jane Smith\"}"),
+    null // Handles null values gracefully
 };
 
-IEnumerable<Person> people = jsonByteArrays.DeserializesFromBytes<Person>();
+IEnumerable<Person?>? bytesDeserializedPeople = byteArrayCollection.DeserializesFromBytes<Person>();
 ```
 
-### Generic Collection Support
-
-Work with strongly-typed collections:
+### Generic Collection Operations
 
 ```csharp
-// Serialize a generic collection
-List<Person> people = GetPeople();
-IEnumerable<string> jsonStrings = people.Serializes();
+// Serialize a generic collection with specific type
+IEnumerable<int?> numbers = new int?[] { 1, 2, null, 4, 5 };
+IEnumerable<string?>? serializedNumbers = numbers.Serializes();
+// Result: ["1", "2", null, "4", "5"]
 
-// Serialize an array
-Person[] peopleArray = GetPeopleArray();
-IEnumerable<string> jsonStrings = peopleArray.Serializes();
+// Serialize a generic collection to byte arrays
+IEnumerable<byte[]?>? numberByteArrays = numbers.SerializesToBytes();
+
+// Mixed type collections with nulls
+var mixedPeople = new Person?[]
+{
+    new Person { Id = 1, Name = "John Doe" },
+    null,
+    new Person { Id = 3, Name = "Bob Johnson" }
+};
+
+IEnumerable<string?>? mixedJsonStrings = mixedPeople.Serializes();
+// Result: ["{"id":1,"name":"John Doe"}", null, "{"id":3,"name":"Bob Johnson"}"]
 ```
 
-### Non-Generic Collection Support
-
-Work with non-generic collections:
+### Advanced Usage Examples
 
 ```csharp
-// Serialize a non-generic collection
-ArrayList peopleList = new ArrayList();
-
-peopleList.Add(new Person { Id = 1, Name = "John Doe" });
-peopleList.Add(new Person { Id = 2, Name = "Jane Smith" });
-
-IEnumerable<string> jsonStrings = peopleList.Serializes();
-```
-
-### Custom Serialization Options
-
-Customize the serialization and deserialization behavior:
-
-```csharp
-// Create custom options
+// Custom serialization options
 var options = new JsonSerializerOptions
 {
-    PropertyNamingPolicy = null, // Use original property names
-    WriteIndented = true,        // Format JSON with indentation
-    IgnoreNullValues = true      // Exclude null properties
+    PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    WriteIndented = true,
+    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
 };
 
-// Use custom options for serialization
-string json = person.Serialize(options);
-
-// Use custom options for deserialization
-Person person = json.Deserialize<Person>(options);
-```
-
-
-## Usage Examples
-
-### Basic Serialization and Deserialization
-
-```csharp
-public class JsonHelper
+// Serialize complex nested objects
+var company = new Company
 {
-    public string ConvertToJson<T>(T obj)
+    Id = 1,
+    Name = "Acme Corp",
+    Employees = new List<Person>
     {
-        return obj.Serialize();
+        new Person { Id = 1, Name = "John Doe" },
+        new Person { Id = 2, Name = "Jane Smith" }
     }
-    
-    public T? ConvertFromJson<T>(string json)
-    {
-        return json.Deserialize<T>();
-    }
-    
-    public byte[] ConvertToJsonBytes<T>(T obj)
-    {
-        return obj.SerializeToBytes();
-    }
-    
-    public T? ConvertFromJsonBytes<T>(byte[] jsonBytes)
-    {
-        return jsonBytes.DeserializeFromBytes<T>();
-    }
-}
-```
+};
 
-### Working with Collections
+string companyJson = company.Serialize(options);
 
-```csharp
-public class JsonCollectionHelper
-{
-    public IEnumerable<string> ConvertCollectionToJson<T>(IEnumerable<T> collection)
-    {
-        return collection.Serializes();
-    }
-    
-    public IEnumerable<T> ConvertJsonToCollection<T>(IEnumerable<string> jsonStrings)
-    {
-        return jsonStrings.Deserializes<T>();
-    }
-    
-    public IEnumerable<byte[]> ConvertCollectionToJsonBytes<T>(IEnumerable<T> collection)
-    {
-        return collection.SerializesToBytes();
-    }
-    
-    public IEnumerable<T> ConvertJsonBytesToCollection<T>(IEnumerable<byte[]> jsonByteArrays)
-    {
-        return jsonByteArrays.DeserializesFromBytes<T>();
-    }
-}
-```
+// Process large collections efficiently (automatic parallel processing)
+var largePeopleList = Enumerable.Range(1, 10000)
+    .Select(i => new Person { Id = i, Name = $"Person {i}" })
+    .ToList();
 
-### Error Handling
+// This will automatically use parallel processing
+IEnumerable<string?>? largeJsonCollection = largePeopleList.Serializes();
 
-```csharp
-public class JsonErrorHandler
-{
-    public T? SafeDeserialize<T>(string json)
-    {
-        // YANJson handles errors internally and returns default(T) for invalid JSON
-        var result = json.Deserialize<T>();
-        
-        if (result == null)
-        {
-            Console.WriteLine("Failed to deserialize JSON");
-        }
-        
-        return result;
-    }
-    
-    public IEnumerable<T> SafeDeserializeCollection<T>(IEnumerable<string> jsonStrings)
-    {
-        // YANJson handles errors for each item individually
-        var results = jsonStrings.Deserializes<T>();
-        
-        // Filter out null results if needed
-        return results.Where(item => item != null);
-    }
-}
-```
-
-### Custom Naming Policies
-
-```csharp
-public class JsonNamingHelper
-{
-    public string SerializeWithCamelCase<T>(T obj)
-    {
-        // Default behavior uses camel case
-        return obj.Serialize();
-    }
-    
-    public string SerializeWithPascalCase<T>(T obj)
-    {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNamingPolicy = null // Use original property names (Pascal case)
-        };
-        
-        return obj.Serialize(options);
-    }
-    
-    public string SerializeWithSnakeCase<T>(T obj)
-    {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseUpper
-        };
-        
-        return obj.Serialize(options);
-    }
-}
-```
-
-### Working with APIs
-
-```csharp
-public class ApiClient
-{
-    private readonly HttpClient _httpClient;
-    
-    public ApiClient(HttpClient httpClient)
-    {
-        _httpClient = httpClient;
-    }
-    
-    public async Task<T?> GetAsync<T>(string url)
-    {
-        var response = await _httpClient.GetAsync(url);
-        
-        if (response.IsSuccessStatusCode)
-        {
-            var content = await response.Content.ReadAsByteArrayAsync();
-
-            return content.DeserializeFromBytes<T>();
-        }
-        
-        return default;
-    }
-    
-    public async Task<bool> PostAsync<T>(string url, T data)
-    {
-        var jsonBytes = data.SerializeToBytes();
-        var content = new ByteArrayContent(jsonBytes);
-        content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
-        
-        var response = await _httpClient.PostAsync(url, content);
-
-        return response.IsSuccessStatusCode;
-    }
-    
-    public async Task<IEnumerable<T>> GetCollectionAsync<T>(string url)
-    {
-        var response = await _httpClient.GetAsync(url);
-        
-        if (response.IsSuccessStatusCode)
-        {
-            var content = await response.Content.ReadAsStringAsync();
-
-            return new[] { content }.Deserializes<IEnumerable<T>>().FirstOrDefault() ?? Array.Empty<T>();
-        }
-        
-        return Array.Empty<T>();
-    }
-}
-```
-
-### Caching JSON Data
-
-```csharp
-public class JsonCache<T>
-{
-    private readonly Dictionary<string, byte[]> _cache = new();
-    
-    public void Add(string key, T value)
-    {
-        var jsonBytes = value.SerializeToBytes();
-
-        _cache[key] = jsonBytes;
-    }
-    
-    public T? Get(string key)
-    {
-        if (_cache.TryGetValue(key, out var jsonBytes))
-        {
-            return jsonBytes.DeserializeFromBytes<T>();
-        }
-        
-        return default;
-    }
-    
-    public void AddRange(string key, IEnumerable<T> values)
-    {
-        var jsonBytesList = values.SerializesToBytes()?.ToList();
-        
-        if (jsonBytesList != null)
-        {
-            // Store the count at the beginning
-            var countBytes = BitConverter.GetBytes(jsonBytesList.Count);
-            
-            // Concatenate all byte arrays
-            using var ms = new MemoryStream();
-
-            ms.Write(countBytes, 0, countBytes.Length);
-            
-            foreach (var jsonBytes in jsonBytesList)
-            {
-                if (jsonBytes != null)
-                {
-                    var lengthBytes = BitConverter.GetBytes(jsonBytes.Length);
-
-                    ms.Write(lengthBytes, 0, lengthBytes.Length);
-                    ms.Write(jsonBytes, 0, jsonBytes.Length);
-                }
-            }
-            
-            _cache[key] = ms.ToArray();
-        }
-    }
-    
-    public IEnumerable<T>? GetRange(string key)
-    {
-        if (_cache.TryGetValue(key, out var data))
-        {
-            // Extract the individual byte arrays and deserialize them
-            var byteArrays = new List<byte[]>();
-            
-            using var ms = new MemoryStream(data);
-            using var reader = new BinaryReader(ms);
-            
-            var count = reader.ReadInt32();
-            
-            for (int i = 0; i < count; i++)
-            {
-                var length = reader.ReadInt32();
-                var jsonBytes = reader.ReadBytes(length);
-
-                byteArrays.Add(jsonBytes);
-            }
-            
-            return byteArrays.DeserializesFromBytes<T>();
-        }
-        
-        return null;
-    }
-}
+// Combining with LINQ for advanced scenarios
+var processedData = people
+    .Where(p => p.Id > 1)
+    .Select(p => new { p.Name, UppercaseName = p.Name?.ToUpper() })
+    .Serializes()
+    .Where(json => json != null)
+    .Select(json => json!.Contains("JANE") ? json : null)
+    .ToList();
 ```
 
 
-## Implementation Notes
+## Performance Considerations
 
-### Default Options
-
-- **Serialization**: By default, YANJson uses camel case property naming (e.g., `propertyName` instead of `PropertyName`).
-- **Deserialization**: By default, YANJson uses case-insensitive property matching, allowing JSON with different casing to be correctly deserialized.
-
-
-### Null Handling
-
-- All methods handle null inputs gracefully, typically returning `null` or `default(T)`.
-- For collections, null elements are preserved in the result.
+- **Byte Array Operations**: Using `SerializeToBytes` and `DeserializeFromBytes` is more efficient when working with APIs that accept byte arrays
+- **Parallel Processing**: For collections with more than 1000 elements, the library automatically uses parallel processing for better performance
+- **Default Options Caching**: The library caches commonly used serialization options to avoid recreating them for each operation
+- **Error Handling**: Deserialization methods catch exceptions internally and return null/default instead of throwing, which can improve application resilience
+- **Memory Efficiency**: The implementation is designed to minimize unnecessary memory allocations
 
 
-### Error Handling
+## Implementation Details
 
-- Deserialization methods catch exceptions internally and return `default(T)` instead of throwing exceptions.
-- This makes the API more robust for scenarios where invalid JSON might be encountered.
-
-
-### Performance Optimizations
-
-- For large collections (1000+ elements), YANJson automatically uses parallel processing via `AsParallel()`.
-- Byte array methods (`SerializeToBytes`, `DeserializeFromBytes`) are more efficient when working with binary data or network APIs.
+- **Default Serialization Options**: Uses camel case property naming by default for serialization
+- **Default Deserialization Options**: Uses case-insensitive property matching by default for deserialization
+- **Null Handling**: All methods handle null inputs gracefully, returning null rather than throwing exceptions
+- **Debugging Support**: Uses `DebuggerHidden` and `DebuggerStepThrough` attributes to improve debugging experience
+- **Extension Methods**: Implemented as extension methods for better integration with existing code
+- **Partial Classes**: Uses partial classes to organize functionality by category
 
 
-### Memory Usage
+## JSON Serialization Coverage
 
-- Collection methods return `IEnumerable<T>` to enable deferred execution and reduce memory usage.
-- For very large collections, consider processing items individually if memory constraints are a concern.
+The library provides comprehensive coverage of JSON serialization operations:
 
-
-### Thread Safety
-
-- All methods are thread-safe for reading, as they don't modify the input objects.
-- The underlying `System.Text.Json` serializer is also thread-safe.
-
-
-### Customization
-
-- All methods accept optional `JsonSerializerOptions` to customize the serialization and deserialization behavior.
-- Common customizations include property naming policies, indentation, and handling of special values.
+| Category | Functions |
+|----------|-----------|
+| **Object Serialization** | Serialize, SerializeToBytes |
+| **Object Deserialization** | Deserialize<T>, DeserializeFromBytes<T> |
+| **Collection Serialization** | Serializes, SerializesToBytes |
+| **Collection Deserialization** | Deserializes<T>, DeserializesFromBytes<T> |
+| **Options Customization** | All methods support custom JsonSerializerOptions |
+| **Non-Generic Collection Support** | Extension methods for IEnumerable |
+| **Params Array Support** | Static methods with params object[] parameters |
+| **Error Handling** | All deserialization methods handle exceptions gracefully |
 
 
-### Limitations
+## Technical Details
 
-- YANJson uses `System.Text.Json` internally, which has some differences from `Newtonsoft.Json`:
-
-- Limited support for dynamic types
-- Different handling of circular references
-- Different default behavior for certain types (e.g., dates)
+- **JSON Serialization**: Uses `System.Text.Json` for modern, high-performance JSON processing
+- **Default Options**: Configures default serialization options with camelCase property naming
+- **Default Deserialization Options**: Uses case-insensitive property matching for more flexible deserialization
+- **UTF-8 Encoding**: Implements direct byte array serialization/deserialization for better performance
+- **Options Caching**: Caches commonly used serialization/deserialization options to avoid recreation
+- **Exception Handling**: Implements try-catch patterns to prevent exceptions from propagating to calling code
+- **Parallel Processing**: Uses parallel processing for serializing/deserializing large collections
+- **Memory Efficiency**: Minimizes memory allocations during serialization/deserialization operations
+- **Extension Method Pattern**: Implements all functionality as extension methods for better integration with existing code
