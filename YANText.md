@@ -1,497 +1,264 @@
-### YANText Component
-
-The `YANText` component is part of the YANLib library, providing a comprehensive set of utilities for text manipulation, character operations, and string validation in .NET applications.
+### YANText - Text Manipulation Utility Library
 
 
 ## Overview
 
-YANText offers a rich set of extension methods for working with text data, including string validation, case conversion, character type checking, and text formatting. It provides a fluent API for both individual strings and collections of strings, with special handling for null values and empty strings.
+`YANText` is a comprehensive utility library that provides extension methods for text manipulation, character operations, and string validation in C# applications. It offers a wide range of methods for working with strings, characters, and collections of text elements, with support for both non-nullable and nullable types.
 
 
-## Key Features
+## Features
 
-### String Validation
+The library is organized into several functional categories:
 
-Check if strings are null, empty, or contain only whitespace:
+### String Operations
 
-```csharp
-// Check if a string is null or empty
-string? text = null;
-bool isNullEmpty = text.IsNullEmpty(); // Returns true
+- **Case Conversion**: Convert strings to different cases (lowercase, uppercase, title case)
+- **Text Formatting**: Format strings as proper names, clean whitespace, capitalize text
+- **Content Filtering**: Extract specific character types (alphabetic, numeric, alphanumeric)
+- **Null/Empty Checking**: Determine if strings are null, empty, or whitespace
 
-// Check if a string is not null and not empty
-string text2 = "Hello";
-bool isNotNullEmpty = text2.IsNotNullEmpty(); // Returns true
+### Character Operations
 
-// Check if a string is null, empty, or whitespace
-string text3 = "   ";
-bool isNullWhiteSpace = text3.IsNullWhiteSpace(); // Returns true
+- **Type Checking**: Check if characters are empty, whitespace, alphabetic, numeric, etc.
+- **Case Conversion**: Convert characters to uppercase or lowercase
+- **Case Comparison**: Compare characters ignoring case differences
+- **Collection Operations**: Perform operations on collections of characters
 
-// Check if a string is not null, not empty, and not whitespace
-string text4 = "Hello";
-bool isNotNullWhiteSpace = text4.IsNotNullWhiteSpace(); // Returns true
-```
+### Nullable Character Support
 
-### Case Conversion
-
-Convert strings to different cases:
-
-```csharp
-// Convert to lowercase
-string text = "HELLO WORLD";
-string lower = text.Lower(); // Returns "hello world"
-
-// Convert to uppercase
-string text2 = "hello world";
-string upper = text2.Upper(); // Returns "HELLO WORLD"
-
-// Convert to title case
-string text3 = "hello world";
-string title = text3.Title(); // Returns "Hello World"
-
-// Capitalize the first letter
-string text4 = "hello world";
-string capitalized = text4.Capitalize(); // Returns "Hello world"
-```
-
-### Character Type Checking
-
-Check character types and properties:
-
-```csharp
-// Check if a character is alphabetic
-char c = 'A';
-bool isAlphabetic = c.IsAlphabetic(); // Returns true
-
-// Check if a character is numeric
-char c2 = '5';
-bool isNumber = c2.IsNumber(); // Returns true
-
-// Check if a character is alphanumeric
-char c3 = 'A';
-bool isAlphanumeric = c3.IsAlphanumeric(); // Returns true
-
-// Check if a character is punctuation
-char c4 = '.';
-bool isPunctuation = c4.IsPunctuation(); // Returns true
-
-// Check if a character is whitespace
-char c5 = ' ';
-bool isWhiteSpace = c5.IsWhiteSpace(); // Returns true
-```
-
-### Text Formatting
-
-Format and clean text:
-
-```csharp
-// Clean extra whitespace
-string text = "  hello   world  ";
-string cleaned = text.CleanSpace(); // Returns "hello world"
-
-// Format a name
-string name = "john.doe";
-string formatted = name.FormatName(); // Returns "John Doe"
-
-// Filter to keep only alphabetic characters
-string text2 = "abc123!@#";
-string alphabetic = text2.FilterAlphabetic(); // Returns "abc"
-
-// Filter to keep only numeric characters
-string text3 = "abc123!@#";
-string numeric = text3.FilterNumber(); // Returns "123"
-
-// Filter to keep only alphanumeric characters
-string text4 = "abc123!@#";
-string alphanumeric = text4.FilterAlphanumeric(); // Returns "abc123"
-```
+- **Null Handling**: Special handling for nullable character operations
+- **Type Checking**: Check if nullable characters are null, empty, whitespace, etc.
+- **Case Conversion**: Convert nullable characters to uppercase or lowercase
+- **Collection Operations**: Perform operations on collections of nullable characters
 
 ### Collection Operations
 
-Work with collections of strings or characters:
-
-```csharp
-// Check if all strings in a collection are null or empty
-IEnumerable<string?> strings = [null, "", "hello"];
-bool allNullEmpty = strings.AllNullEmpty(); // Returns false
-
-// Check if any string in a collection is null or empty
-bool anyNullEmpty = strings.AnyNullEmpty(); // Returns true
-
-// Convert all strings in a collection to lowercase
-List<string> texts = ["HELLO", "WORLD"];
-texts.Lower(); // Modifies the list in-place to ["hello", "world"]
-
-// Get a new collection with all strings converted to uppercase
-IEnumerable<string> upperTexts = texts.Uppers(); // Returns ["HELLO", "WORLD"]
-
-// Format all strings in a collection as names
-List<string> names = ["john.doe", "jane.smith"];
-names.FormatName(); // Modifies the list in-place to ["John Doe", "Jane Smith"]
-```
-
-### Character Comparison
-
-Compare characters with case insensitivity:
-
-```csharp
-// Check if two characters are equal, ignoring case
-char a = 'a';
-char b = 'A';
-bool areEqual = a.EqualsIgnoreCase(b); // Returns true
-
-// Check if two characters are not equal, ignoring case
-char c = 'a';
-char d = 'b';
-bool areNotEqual = c.NotEqualsIgnoreCase(d); // Returns true
-
-// Check if all characters in a collection are equal, ignoring case
-IEnumerable<char> chars = ['a', 'A', 'a'];
-bool allEqual = chars.AllEqualsIgnoreCase(); // Returns true
-```
+- **Bulk Processing**: Apply text operations to collections of strings or characters
+- **Validation**: Check if all or any elements in a collection meet specific criteria
+- **Case Conversion**: Convert all strings or characters in a collection to a specific case
+- **Parallel Processing**: Automatic parallel processing for large collections
 
 
 ## Usage Examples
 
-### Text Validation and Cleaning
+### String Operations
 
 ```csharp
-public class TextValidator
-{
-    public bool IsValidInput(string? input)
-    {
-        // Check if input is not null, not empty, and not just whitespace
-        if (input.IsNullWhiteSpace())
-        {
-            return false;
-        }
-        
-        // Clean extra whitespace
-        var cleaned = input.CleanSpace();
-        
-        // Check minimum length after cleaning
-        if (cleaned.Length < 3)
-        {
-            return false;
-        }
-        
-        // Check if it contains at least one letter
-        return cleaned.ToCharArray().AnyAlphabetic();
-    }
-    
-    public string? NormalizeInput(string? input)
-    {
-        if (input.IsNullWhiteSpace())
-        {
-            return null;
-        }
-        
-        // Clean whitespace and convert to lowercase
-        return input.CleanSpace().Lower();
-    }
-}
+// Case conversion
+string text = "hello world";
+string upper = text.Upper(); // Returns "HELLO WORLD"
+string lower = text.Lower(); // Returns "hello world"
+string title = text.Title(); // Returns "Hello World"
+string capitalized = text.Capitalize(); // Returns "Hello world"
+
+// Text formatting
+string name = "john.doe";
+string formatted = name.FormatName(); // Returns "John Doe"
+
+string messy = "  hello   world  ";
+string clean = messy.CleanSpace(); // Returns "hello world"
+
+// Content filtering
+string mixed = "abc123!@#";
+string letters = mixed.FilterAlphabetic(); // Returns "abc"
+string numbers = mixed.FilterNumber(); // Returns "123"
+string alphanumeric = mixed.FilterAlphanumeric(); // Returns "abc123"
+
+// Null/empty checking
+string? nullString = null;
+bool isNull = nullString.IsNullEmpty(); // Returns true
+bool isNotNull = nullString.IsNotNullEmpty(); // Returns false
+
+string empty = "";
+bool isEmpty = empty.IsNullEmpty(); // Returns true
+bool isNotEmpty = empty.IsNotNullEmpty(); // Returns false
+
+string whitespace = "   ";
+bool isWhitespace = whitespace.IsNullWhiteSpace(); // Returns true
+bool isNotWhitespace = whitespace.IsNotNullWhiteSpace(); // Returns false
 ```
 
-### Name Formatting
+### Character Operations
 
 ```csharp
-public class NameFormatter
-{
-    public string? FormatFullName(string? firstName, string? lastName)
-    {
-        // Check if both names are provided
-        if (firstName.IsNullWhiteSpace() || lastName.IsNullWhiteSpace())
-        {
-            return null;
-        }
-        
-        // Format each name and combine
-        var formattedFirst = firstName.FormatName();
-        var formattedLast = lastName.FormatName();
-        
-        return $"{formattedFirst} {formattedLast}";
-    }
-    
-    public List<string> FormatNameList(IEnumerable<string?> names)
-    {
-        // Filter out null or whitespace names
-        var validNames = names.Where(name => name.IsNotNullWhiteSpace()).ToList();
-        
-        // Format all names
-        validNames.FormatName();
-        
-        return validNames;
-    }
-    
-    public string? ExtractInitials(string? fullName)
-    {
-        if (fullName.IsNullWhiteSpace())
-        {
-            return null;
-        }
-        
-        // Clean and split the name
-        var parts = fullName.CleanSpace().Split(' ');
-        
-        // Extract first letter of each part
-        var initials = parts
-            .Where(part => part.IsNotNullEmpty())
-            .Select(part => part[0])
-            .ToArray();
-        
-        // Convert to uppercase and join
-        return new string(initials).Upper();
-    }
-}
+// Type checking
+char c = 'a';
+bool isAlphabetic = c.IsAlphabetic(); // Returns true
+bool isNumeric = c.IsNumber(); // Returns false
+bool isAlphanumeric = c.IsAlphanumeric(); // Returns true
+bool isPunctuation = c.IsPunctuation(); // Returns false
+bool isWhitespace = c.IsWhiteSpace(); // Returns false
+
+char whitespace = ' ';
+bool isWhitespace2 = whitespace.IsWhiteSpace(); // Returns true
+
+char defaultChar = default;
+bool isEmpty = defaultChar.IsEmpty(); // Returns true
+
+// Case conversion
+char upper = 'a'.Upper(); // Returns 'A'
+char lower = 'A'.Lower(); // Returns 'a'
+
+// Case comparison
+bool equals = 'a'.EqualsIgnoreCase('A'); // Returns true
+bool notEquals = 'a'.NotEqualsIgnoreCase('b'); // Returns true
+
+// Character collections
+char[] chars = ['a', 'B', 'c'];
+bool allAlphabetic = chars.AllAlphabetic(); // Returns true
+bool anyUpper = chars.AnyUppers(); // Returns true
+bool allLower = chars.AllLowers(); // Returns false
+
+// Convert case in collections
+List<char> charList = ['a', 'b', 'c'];
+
+charList.Upper(); // Modifies list to ['A', 'B', 'C']
+
+IEnumerable<char> upperChars = chars.Uppers(); // Returns ['A', 'B', 'C']
 ```
 
-### Input Filtering
+### Nullable Character Operations
 
 ```csharp
-public class InputFilter
-{
-    public string? GetNumericOnly(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return input;
-        }
-        
-        return input.FilterNumber();
-    }
-    
-    public string? GetAlphabeticOnly(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return input;
-        }
-        
-        return input.FilterAlphabetic();
-    }
-    
-    public string? GetAlphanumericOnly(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return input;
-        }
-        
-        return input.FilterAlphanumeric();
-    }
-    
-    public bool IsValidPhoneNumber(string? input)
-    {
-        if (input.IsNullWhiteSpace())
-        {
-            return false;
-        }
-        
-        // Extract only numeric characters
-        var numeric = input.FilterNumber();
-        
-        // Check if it has a valid length for a phone number
-        return numeric.Length >= 10 && numeric.Length <= 15;
-    }
-    
-    public bool IsValidEmail(string? input)
-    {
-        if (input.IsNullWhiteSpace())
-        {
-            return false;
-        }
-        
-        // Basic email validation
-        return input.Contains('@') && input.Contains('.');
-    }
-}
+// Type checking with nullable characters
+char? nullChar = null;
+bool isNull = nullChar.IsNullEmpty(); // Returns true
+bool isNotNull = nullChar.IsNotNullEmpty(); // Returns false
+
+char? c = 'a';
+bool isAlphabetic = c.IsAlphabetic(); // Returns true
+bool isNumeric = c.IsNumber(); // Returns false
+
+// Case conversion with nullable characters
+char? upper = c.Upper(); // Returns 'A'
+char? lower = 'A'.Lower(); // Returns 'a'
+char? nullResult = nullChar.Upper(); // Returns null
+
+// Nullable character collections
+char?[] chars = ['a', null, 'c'];
+bool anyNull = chars.AnyNullEmpty(); // Returns true
+bool allAlphabetic = chars.AllAlphabetic(); // Returns false
+bool anyAlphabetic = chars.AnyAlphabetic(); // Returns true
+
+// Convert case in nullable collections
+List<char?> charList = ['a', null, 'c'];
+
+charList.Upper(); // Modifies list to ['A', null, 'C']
+
+IEnumerable<char?> upperChars = chars.Uppers(); // Returns ['A', null, 'C']
 ```
 
-### Case Conversion
+### String Collection Operations
 
 ```csharp
-public class TextTransformer
-{
-    public string? ToTitleCase(string? input)
-    {
-        if (input.IsNullWhiteSpace())
-        {
-            return input;
-        }
-        
-        return input.Title();
-    }
-    
-    public string? ToSentenceCase(string? input)
-    {
-        if (input.IsNullWhiteSpace())
-        {
-            return input;
-        }
-        
-        // First clean the input
-        var cleaned = input.CleanSpace();
-        
-        // Then capitalize the first letter
-        return cleaned.Capitalize();
-    }
-    
-    public List<string> NormalizeList(IEnumerable<string?> inputs)
-    {
-        // Filter out null or empty strings
-        var validInputs = inputs
-            .Where(input => input.IsNotNullEmpty())
-            .Select(input => input.CleanSpace())
-            .ToList();
-        
-        // Convert all to lowercase
-        validInputs.Lower();
-        
-        return validInputs;
-    }
-    
-    public string? FormatTitle(string? title)
-    {
-        if (title.IsNullWhiteSpace())
-        {
-            return null;
-        }
-        
-        // Clean whitespace and convert to title case
-        return title.CleanSpace().Title();
-    }
-}
+// Check if all strings in a collection are null
+IEnumerable<string?> allNulls = [null, null, null];
+bool allNull = allNulls.AllNull(); // Returns true
+
+// Check if any string in a collection is null
+IEnumerable<string?> someNulls = ["text", null, "more text"];
+bool anyNull = someNulls.AnyNull(); // Returns true
+
+// Check if all strings are not null or empty
+IEnumerable<string?> nonEmpty = ["text1", "text2", "text3"];
+bool allNotEmpty = nonEmpty.AllNotNullEmpty(); // Returns true
+
+// Check if all strings are equal (ignoring case)
+IEnumerable<string?> sameText = ["text", "TEXT", "Text"];
+bool allEqual = sameText.AllEqualsIgnoreCase(); // Returns true
+
+// Convert all strings in a collection to uppercase
+List<string?> texts = ["hello", "world", null];
+texts.Upper(); // Modifies list to ["HELLO", "WORLD", null]
+
+// Get a new collection with all strings converted to lowercase
+IEnumerable<string?> lowerTexts = texts.Lowers(); // Returns ["hello", "world", null]
+
+// Format all strings in a collection
+IEnumerable<string?> names = ["john.doe", "jane.smith", null];
+IEnumerable<string?> formattedNames = names.FormatNames(); // Returns ["John Doe", "Jane Smith", null]
+
+// Clean whitespace in all strings in a collection
+IEnumerable<string?> messyTexts = ["  hello  ", "  world  ", null];
+IEnumerable<string?> cleanTexts = messyTexts.CleanSpaces(); // Returns ["hello", "world", null]
 ```
 
-### Character Analysis
+### Advanced Usage Examples
 
 ```csharp
-public class CharacterAnalyzer
-{
-    public bool ContainsOnlyLetters(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return false;
-        }
-        
-        return input.ToCharArray().AllAlphabetic();
-    }
-    
-    public bool ContainsOnlyDigits(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return false;
-        }
-        
-        return input.ToCharArray().AllNumber();
-    }
-    
-    public bool ContainsOnlyAlphanumeric(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return false;
-        }
-        
-        return input.ToCharArray().AllAlphanumeric();
-    }
-    
-    public bool ContainsPunctuation(string? input)
-    {
-        if (input.IsNullEmpty())
-        {
-            return false;
-        }
-        
-        return input.ToCharArray().AnyPunctuation();
-    }
-    
-    public Dictionary<string, int> AnalyzeText(string? input)
-    {
-        if (input.IsNullWhiteSpace())
-        {
-            return new Dictionary<string, int>();
-        }
-        
-        var chars = input.ToCharArray();
-        
-        return new Dictionary<string, int>
-        {
-            ["Letters"] = chars.Count(c => c.IsAlphabetic()),
-            ["Digits"] = chars.Count(c => c.IsNumber()),
-            ["Punctuation"] = chars.Count(c => c.IsPunctuation()),
-            ["Whitespace"] = chars.Count(c => c.IsWhiteSpace()),
-            ["Uppercase"] = chars.Count(c => c.IsUpper()),
-            ["Lowercase"] = chars.Count(c => c.IsLower())
-        };
-    }
-}
-```
+// Combining operations
+string text = "  JOHN.DOE@123  ";
+string result = text.CleanSpace().FilterAlphabetic().Lower().Capitalize(); // Returns "Johndoe"
 
-### Collection Processing
+// Processing collections with multiple operations
+IEnumerable<string?> inputs = ["  JOHN.DOE  ", "  jane.SMITH  ", null, "  bob.123.JOHNSON  "];
+var results = inputs
+    .Where(x => x.IsNotNullWhiteSpace())
+    .Select(x => x.CleanSpace().FormatName())
+    .ToList(); // Returns ["John Doe", "Jane Smith", "Bob Johnson"]
 
-```csharp
-public class CollectionProcessor
-{
-    public List<string> FilterValidInputs(IEnumerable<string?> inputs)
-    {
-        // Keep only non-null, non-whitespace strings
-        return inputs
-            .Where(input => input.IsNotNullWhiteSpace())
-            .Select(input => input.CleanSpace())
-            .ToList();
-    }
-    
-    public bool AreAllInputsValid(IEnumerable<string?> inputs)
-    {
-        // Check if all inputs are not null, not empty, and not whitespace
-        return inputs.AllNotNullWhiteSpace();
-    }
-    
-    public bool AreAllInputsEqual(IEnumerable<string?> inputs)
-    {
-        // Check if all inputs are equal, ignoring case
-        return inputs.AllEqualsIgnoreCase();
-    }
-    
-    public List<string> NormalizeNames(IEnumerable<string?> names)
-    {
-        // Filter out invalid names
-        var validNames = names
-            .Where(name => name.IsNotNullWhiteSpace())
-            .ToList();
-        
-        // Format all names
-        validNames.FormatName();
-        
-        return validNames;
-    }
-    
-    public List<string> ExtractNumbers(IEnumerable<string?> inputs)
-    {
-        // Filter out invalid inputs
-        var validInputs = inputs
-            .Where(input => input.IsNotNullEmpty())
-            .ToList();
-        
-        // Extract only numeric characters from each input
-        validInputs.FilterNumber();
-        
-        // Remove empty results
-        return validInputs.Where(input => input.IsNotNullEmpty()).ToList();
-    }
-}
+// Character analysis
+string password = "Password123!";
+bool hasLower = password.ToCharArray().AnyLowers(); // Returns true
+bool hasUpper = password.ToCharArray().AnyUppers(); // Returns true
+bool hasNumber = password.ToCharArray().AnyNumber(); // Returns true
+bool hasPunctuation = password.ToCharArray().AnyPunctuation(); // Returns true
+
+// Complex string formatting
+string rawName = "john.q.public123";
+string formattedName = rawName
+    .FilterAlphanumeric() // Remove special characters
+    .Replace("123", "") // Remove numbers
+    .FormatName(); // Format as proper name
+// Returns "John Q Public"
 ```
 
 
-## Implementation Notes
+## Performance Considerations
 
-- All methods handle null values gracefully, typically returning `false` for validation methods when the input is null
-- String extension methods are designed to be chainable, allowing for fluent API usage
-- Collection methods have overloads for both `IEnumerable<T>` and array parameters
-- Methods that modify collections in-place are provided for `List<T>` types, while functional variants return new `IEnumerable<T>` instances
-- For large collections (over 1000 items), parallel processing is used for better performance
-- Case conversion methods respect the current culture by default, with invariant culture variants available
-- Character type checking methods use the .NET Framework's built-in Unicode character categories
+- The library uses optimized implementations for different text operations
+- For large collections (>1000 items), parallel processing is automatically used
+- The implementation uses `DebuggerHidden` and `DebuggerStepThrough` attributes to improve debugging experience
+- String operations are designed to minimize memory allocations where possible
+
+
+## Implementation Details
+
+- Extension methods are implemented in partial classes for better organization
+- Internal implementation methods are separated from the public API
+- The library uses nullable reference types for better null safety
+- All public methods are well-documented with XML comments
+- Character and string operations handle edge cases gracefully
+
+
+## Text Operations Coverage
+
+The library provides comprehensive coverage of text manipulation operations:
+
+| Category | Functions |
+|----------|-----------|
+| **String Case Conversion** | Upper, Lower, Title, Capitalize |
+| **String Formatting** | FormatName, CleanSpace |
+| **String Content Filtering** | FilterAlphabetic, FilterNumber, FilterAlphanumeric |
+| **String Validation** | IsNullEmpty, IsNotNullEmpty, IsNullWhiteSpace, IsNotNullWhiteSpace |
+| **Character Type Checking** | IsEmpty, IsWhiteSpace, IsAlphabetic, IsNumber, IsAlphanumeric, IsPunctuation |
+| **Character Case Operations** | Upper, Lower, EqualsIgnoreCase, NotEqualsIgnoreCase |
+| **Nullable Character Operations** | IsNullEmpty, IsNotNullEmpty, Upper, Lower for nullable char |
+| **Character Collection Operations** | AllEmpty, AnyEmpty, AllWhiteSpace, AnyWhiteSpace, AllAlphabetic, AnyAlphabetic, AllNumber, AnyNumber, AllAlphanumeric, AnyAlphanumeric, AllPunctuation, AnyPunctuation, AllLowers, AnyLowers, AllUppers, AnyUppers |
+| **String Collection Operations** | AllNull, AnyNull, AllNullEmpty, AnyNullEmpty, AllNullWhiteSpace, AnyNullWhiteSpace, AllNotNull, AnyNotNull, AllNotNullEmpty, AnyNotNullEmpty, AllNotNullWhiteSpace, AnyNotNullWhiteSpace, AllEqualsIgnoreCase, AnyEqualsIgnoreCase |
+| **Collection Case Conversion** | Upper, Lower, Uppers, Lowers, Titles, Capitalizes |
+| **Collection Formatting** | FormatNames, CleanSpaces |
+| **Collection Content Filtering** | FilterAlphabetics, FilterNumbers, FilterAlphanumerics |
+
+
+## Technical Details
+
+- **String Manipulation**: Implements efficient string manipulation using `StringBuilder` where appropriate
+- **Character Classification**: Uses `char` methods like `char.IsLetter()`, `char.IsDigit()` for character classification
+- **Case Conversion**: Uses `ToUpper()` and `ToLower()` with culture considerations for case conversion
+- **Whitespace Handling**: Implements specialized methods for cleaning and normalizing whitespace
+- **String Formatting**: Uses regex and string replacement for complex text formatting operations
+- **Collection Processing**: Implements specialized methods for processing collections of strings or characters
+- **Null Safety**: Implements comprehensive null checking throughout the API
+- **Extension Method Pattern**: Implements all functionality as extension methods for better integration with existing code
+- **Memory Efficiency**: Optimizes string operations to minimize memory allocations and garbage collection
