@@ -1,150 +1,43 @@
-### YANEnumerable Component
-
-The `YANEnumerable` component is part of the YANLib library, providing a comprehensive set of utilities for converting collections of objects to strongly-typed collections in .NET applications.
+### YANEnumerable - Collection Conversion Utility Library
 
 
 ## Overview
 
-YANEnumerable offers extension methods for converting collections of objects to arrays, lists, hash sets, dictionaries, lookups, and their immutable counterparts. It supports both generic and non-generic collections, as well as arrays, making it easy to work with heterogeneous data sources and convert them to strongly-typed collections.
+`YANEnumerable` is a versatile utility library that provides extension methods for converting collections of objects to strongly-typed collections in C# applications. It offers a comprehensive set of methods for transforming generic and non-generic collections into arrays, lists, hash sets, dictionaries, lookups, and immutable collections of specific types.
 
 
-## Key Features
+## Features
 
-### Collection Conversion
+The library is organized into several functional categories:
 
-Convert collections of objects to strongly-typed collections:
+### Basic Collection Conversion
 
-```csharp
-// Convert a collection of objects to an array of integers
-IEnumerable<object?> input = ["1", "2", "3"];
-int[] result = input.ToArray<int>(); // Returns [1, 2, 3]
-
-// Convert a collection of objects to a list of integers
-List<int> resultList = input.ToList<int>(); // Returns [1, 2, 3]
-
-// Convert a collection of objects to a hash set of integers
-HashSet<int> resultSet = input.ToHashSet<int>(); // Returns {1, 2, 3}
-```
-
-### Params Array Overloads
-
-Convert arrays of objects using params array overloads:
-
-```csharp
-// Convert a params array of objects to an array of integers
-int[] result = YANEnumerable.ToArray<int>("1", 2, "3.5"); // Returns [1, 2, 3]
-
-// Convert a params array of objects to a list of integers
-List<int> resultList = YANEnumerable.ToList<int>("1", 2, "3.5"); // Returns [1, 2, 3]
-
-// Convert a params array of objects to a hash set of integers
-HashSet<int> resultSet = YANEnumerable.ToHashSet<int>("1", 2, "3.5"); // Returns {1, 2, 3}
-```
-
-### Non-Generic Collection Support
-
-Convert non-generic collections to strongly-typed collections:
-
-```csharp
-// Convert a non-generic collection to an array of integers
-System.Collections.ArrayList input = ["1", 2, "3.5"];
-int[] result = input.ToArray<int>(); // Returns [1, 2, 3]
-
-// Convert a non-generic collection to a list of integers
-List<int> resultList = input.ToList<int>(); // Returns [1, 2, 3]
-
-// Convert a non-generic collection to a hash set of integers
-HashSet<int> resultSet = input.ToHashSet<int>(); // Returns {1, 2, 3}
-```
+- **Array Conversion**: Convert collections to strongly-typed arrays
+- **List Conversion**: Transform collections into strongly-typed lists
+- **HashSet Conversion**: Create strongly-typed hash sets from collections
+- **Type Parsing**: Automatically parse elements to the specified type during conversion
 
 ### Dictionary and Lookup Conversion
 
-Convert collections of objects to dictionaries and lookups:
-
-```csharp
-// Convert a collection of objects to a dictionary
-var items = new[]
-{
-    new { Id = 1, Name = "Item1" },
-    new { Id = 2, Name = "Item2" },
-    new { Id = 3, Name = "Item3" }
-};
-
-var dictionary = items.ToDictionary<dynamic, int, string, int, string>(
-    item => item.Id,
-    item => item.Name
-); // Returns {1: "Item1", 2: "Item2", 3: "Item3"}
-
-// Convert a collection of objects to a lookup
-var itemsWithDuplicates = new[]
-{
-    new { Id = 1, Name = "Item1" },
-    new { Id = 1, Name = "Item1-Duplicate" },
-    new { Id = 2, Name = "Item2" }
-};
-
-var lookup = itemsWithDuplicates.ToLookup<dynamic, int, string, int, string>(
-    item => item.Id,
-    item => item.Name
-); // Returns a lookup with keys 1 and 2, where key 1 has values ["Item1", "Item1-Duplicate"]
-```
+- **Dictionary Creation**: Convert collections to dictionaries with typed keys and values
+- **Lookup Creation**: Transform collections into lookups with typed keys and elements
+- **Key/Value Selection**: Extract and convert keys and values from source elements
 
 ### Immutable Collection Support
 
-Convert collections of objects to immutable collections:
+- **Immutable Arrays**: Convert collections to immutable arrays
+- **Immutable Lists**: Transform collections into immutable lists
+- **Immutable HashSets**: Create immutable hash sets from collections
+- **Immutable Dictionaries**: Convert collections to immutable dictionaries
+- **Immutable Stacks/Queues**: Transform collections into immutable stacks or queues
+- **Immutable Sorted Collections**: Create immutable sorted sets and dictionaries
 
-```csharp
-// Convert a collection of objects to an immutable array
-IEnumerable<object?> input = ["1", "2", "3"];
-ImmutableArray<int> result = input.ToImmutableArray<int>(); // Returns [1, 2, 3]
+### Collection Source Support
 
-// Convert a collection of objects to an immutable list
-ImmutableList<int> resultList = input.ToImmutableList<int>(); // Returns [1, 2, 3]
-
-// Convert a collection of objects to an immutable hash set
-ImmutableHashSet<int> resultSet = input.ToImmutableHashSet<int>(); // Returns {1, 2, 3}
-
-// Convert a collection of objects to an immutable stack
-ImmutableStack<int> resultStack = input.ToImmutableStack<int>(); // Returns a stack with 3, 2, 1 (LIFO)
-
-// Convert a collection of objects to an immutable queue
-ImmutableQueue<int> resultQueue = input.ToImmutableQueue<int>(); // Returns a queue with 1, 2, 3 (FIFO)
-
-// Convert a collection of objects to an immutable sorted set
-ImmutableSortedSet<int> resultSortedSet = input.ToImmutableSortedSet<int>(); // Returns {1, 2, 3} (sorted)
-```
-
-### Immutable Dictionary and Sorted Dictionary Conversion
-
-Convert collections of objects to immutable dictionaries and sorted dictionaries:
-
-```csharp
-// Convert a collection of objects to an immutable dictionary
-var items = new[]
-{
-    new { Id = 1, Name = "Item1" },
-    new { Id = 2, Name = "Item2" },
-    new { Id = 3, Name = "Item3" }
-};
-
-var immutableDictionary = items.ToImmutableDictionary<dynamic, int, string, int, string>(
-    item => item.Id,
-    item => item.Name
-); // Returns an immutable dictionary {1: "Item1", 2: "Item2", 3: "Item3"}
-
-// Convert a collection of objects to an immutable sorted dictionary
-var unsortedItems = new[]
-{
-    new { Id = 3, Name = "Item3" },
-    new { Id = 1, Name = "Item1" },
-    new { Id = 2, Name = "Item2" }
-};
-
-var immutableSortedDictionary = unsortedItems.ToImmutableSortedDictionary<dynamic, int, string, int, string>(
-    item => item.Id,
-    item => item.Name
-); // Returns an immutable sorted dictionary {1: "Item1", 2: "Item2", 3: "Item3"} (sorted by key)
-```
+- **Generic Collections**: Convert from `IEnumerable<object?>` sources
+- **Non-Generic Collections**: Transform from `IEnumerable` sources
+- **Array Parameters**: Convert from params arrays of objects
+- **Null Handling**: Proper handling of null collections and null elements
 
 
 ## Usage Examples
@@ -152,310 +45,189 @@ var immutableSortedDictionary = unsortedItems.ToImmutableSortedDictionary<dynami
 ### Basic Collection Conversion
 
 ```csharp
-// Convert a mixed collection of objects to integers
-var mixedCollection = new object[] { "1", 2, "3.5", 4, "five" };
+// Convert collection of objects to array of integers
+IEnumerable<object?> input = ["1", "2", "3"];
+int[] result = input.ToArray<int>(); // Returns [1, 2, 3]
 
-// Convert to array
-int[] intArray = mixedCollection.ToArray<int>(); // [1, 2, 3, 4, 0]
+// Convert mixed types with parsing
+IEnumerable<object?> mixedInput = ["1", 2, "3.5"];
+int[] mixedResult = mixedInput.ToArray<int>(); // Returns [1, 2, 3]
 
-// Convert to list
-List<int> intList = mixedCollection.ToList<int>(); // [1, 2, 3, 4, 0]
+// Convert using params array
+int[] paramsResult = YANEnumerable.ToArray<int>("1", 2, "3.5"); // Returns [1, 2, 3]
 
-// Convert to hash set (removes duplicates)
-HashSet<int> intSet = new object[] { "1", "1", 1, "2" }.ToHashSet<int>(); // {1, 2}
+// Convert from non-generic collection
+System.Collections.ArrayList arrayList = ["1", 2, "3.5"];
+int[] nonGenericResult = arrayList.ToArray<int>(); // Returns [1, 2, 3]
+
+// Convert to List<T>
+List<int> listResult = input.ToList<int>(); // Returns List with [1, 2, 3]
+
+// Convert to HashSet<T>
+HashSet<int> hashSetResult = input.ToHashSet<int>(); // Returns HashSet with [1, 2, 3]
 ```
 
-### Working with Non-Generic Collections
+### Dictionary and Lookup Conversion
 
 ```csharp
-public class LegacyDataProcessor
-{
-    public List<int> ProcessLegacyData(System.Collections.ArrayList legacyData)
-    {
-        // Convert the non-generic collection to a strongly-typed list
-        return legacyData.ToList<int>();
-    }
-    
-    public Dictionary<int, string> ProcessLegacyDictionary(System.Collections.Hashtable legacyDictionary)
-    {
-        // Convert the non-generic dictionary to a strongly-typed dictionary
-        var result = new Dictionary<int, string>();
-        
-        foreach (System.Collections.DictionaryEntry entry in legacyDictionary)
-        {
-            var key = entry.Key.ToString().Parse<int>();
-            var value = entry.Value?.ToString() ?? string.Empty;
-
-            result[key] = value;
-        }
-        
-        return result;
-    }
-}
-```
-
-### Data Import and Conversion
-
-```csharp
-public class DataImporter
-{
-    public List<Product> ImportProducts(IEnumerable<Dictionary<string, object>> rawData)
-    {
-        var products = new List<Product>();
-        
-        foreach (var item in rawData)
-        {
-            if (item.TryGetValue("id", out var id) && 
-                item.TryGetValue("name", out var name) && 
-                item.TryGetValue("price", out var price))
-            {
-                products.Add(new Product
-                {
-                    Id = id.Parse<int>(),
-                    Name = name?.ToString() ?? string.Empty,
-                    Price = price.Parse<decimal>()
-                });
-            }
-        }
-        
-        return products;
-    }
-    
-    public Dictionary<int, Product> CreateProductLookup(IEnumerable<object> rawProducts)
-    {
-        // Convert a collection of dynamic objects to a dictionary
-        return rawProducts.ToDictionary<dynamic, int, Product, int, dynamic>(
-            item => item.Id,
-            item => new Product
-            {
-                Id = item.Id,
-                Name = item.Name,
-                Price = item.Price
-            }
-        );
-    }
-}
-
-public class Product
+// Create a test class for demonstration
+class TestItem
 {
     public int Id { get; set; }
-
-    public string Name { get; set; } = string.Empty;
-
-    public decimal Price { get; set; }
+    public string? Name { get; set; }
 }
+
+// Convert collection to dictionary
+IEnumerable<object?> items = [
+    new TestItem { Id = 1, Name = "Item1" },
+    new TestItem { Id = 2, Name = "Item2" },
+    new TestItem { Id = 3, Name = "Item3" }
+];
+
+// Convert to Dictionary<int, string?>
+Dictionary<int, string?> dict = items.ToDictionary<TestItem, int, string?, int, string?>(
+    item => item.Id,      // Key selector
+    item => item.Name     // Value selector
+);
+// Returns {1: "Item1", 2: "Item2", 3: "Item3"}
+
+// Convert to Lookup<int, string?>
+ILookup<int?, string?> lookup = items.ToLookup<TestItem, int, string?, int, string?>(
+    item => item.Id,      // Key selector
+    item => item.Name     // Value selector
+);
+// Returns lookup with keys [1, 2, 3] and corresponding values
 ```
 
-### Working with Immutable Collections
+### Immutable Collection Conversion
 
 ```csharp
-public class ConfigurationManager
-{
-    public ImmutableDictionary<string, string> LoadConfiguration(IEnumerable<object> configItems)
-    {
-        // Convert a collection of dynamic objects to an immutable dictionary
-        return configItems.ToImmutableDictionary<dynamic, string, string, string, string>(
-            item => item.Key,
-            item => item.Value
-        );
-    }
-    
-    public ImmutableList<string> GetAllowedValues(IEnumerable<object> values)
-    {
-        // Convert a collection of objects to an immutable list
-        return values.ToImmutableList<string>();
-    }
-    
-    public ImmutableSortedSet<int> GetSortedIds(IEnumerable<object> ids)
-    {
-        // Convert a collection of objects to an immutable sorted set
-        return ids.ToImmutableSortedSet<int>();
-    }
-}
+// Convert to ImmutableArray<T>
+IEnumerable<object?> input = ["1", "2", "3"];
+ImmutableArray<int> immutableArray = input.ToImmutableArray<int>(); // Returns ImmutableArray with [1, 2, 3]
+
+// Convert to ImmutableList<T>
+ImmutableList<int> immutableList = input.ToImmutableList<int>(); // Returns ImmutableList with [1, 2, 3]
+
+// Convert to ImmutableHashSet<T>
+ImmutableHashSet<int> immutableHashSet = input.ToImmutableHashSet<int>(); // Returns ImmutableHashSet with [1, 2, 3]
+
+// Convert to ImmutableStack<T>
+ImmutableStack<int> immutableStack = input.ToImmutableStack<int>(); 
+// Returns ImmutableStack with 3 at the top, then 2, then 1
+
+// Convert to ImmutableQueue<T>
+ImmutableQueue<int> immutableQueue = input.ToImmutableQueue<int>();
+// Returns ImmutableQueue with 1 at the front, then 2, then 3
+
+// Convert to ImmutableSortedSet<T>
+IEnumerable<object?> unsortedInput = ["3", "1", "2"];
+ImmutableSortedSet<int> immutableSortedSet = unsortedInput.ToImmutableSortedSet<int>();
+// Returns ImmutableSortedSet with [1, 2, 3]
+
+// Convert to ImmutableDictionary<TKey, TValue>
+IEnumerable<object?> items = [
+    new TestItem { Id = 1, Name = "Item1" },
+    new TestItem { Id = 2, Name = "Item2" },
+    new TestItem { Id = 3, Name = "Item3" }
+];
+
+ImmutableDictionary<int, string?> immutableDict = items.ToImmutableDictionary<TestItem, int, string?, int, string?>(
+    item => item.Id,      // Key selector
+    item => item.Name     // Value selector
+);
+// Returns ImmutableDictionary with {1: "Item1", 2: "Item2", 3: "Item3"}
+
+// Convert to ImmutableSortedDictionary<TKey, TValue>
+ImmutableSortedDictionary<int, string?> immutableSortedDict = items.ToImmutableSortedDictionary<TestItem, int, string?, int, string?>(
+    item => item.Id,      // Key selector
+    item => item.Name     // Value selector
+);
+// Returns ImmutableSortedDictionary with {1: "Item1", 2: "Item2", 3: "Item3"} in key order
 ```
 
-### Converting JSON Data
+### Handling Null and Empty Collections
 
 ```csharp
-public class JsonDataProcessor
-{
-    public List<Customer> ProcessCustomerData(string json)
-    {
-        // Parse JSON to dynamic objects
-        var dynamicData = JsonSerializer.Deserialize<List<Dictionary<string, object>>>(json);
-        
-        // Convert to strongly-typed list
-        var customers = new List<Customer>();
-        
-        foreach (var item in dynamicData)
-        {
-            customers.Add(new Customer
-            {
-                Id = item["id"].Parse<int>(),
-                Name = item["name"].ToString(),
-                Email = item["email"].ToString(),
-                Orders = ((JsonElement)item["orders"]).EnumerateArray()
-                    .ToArray<Order>() // Convert JSON array to array of Orders
-            });
-        }
-        
-        return customers;
-    }
-    
-    public Dictionary<int, List<Order>> GetOrdersByCustomerId(string json)
-    {
-        // Parse JSON to dynamic objects
-        var dynamicData = JsonSerializer.Deserialize<List<Dictionary<string, object>>>(json);
-        
-        // Group orders by customer ID
-        var result = new Dictionary<int, List<Order>>();
-        
-        foreach (var item in dynamicData)
-        {
-            var customerId = item["customerId"].Parse<int>();
-            var orders = ((JsonElement)item["orders"]).EnumerateArray()
-                .ToList<Order>(); // Convert JSON array to list of Orders
-                
-            result[customerId] = orders;
-        }
-        
-        return result;
-    }
-}
+// Handle null input for arrays
+IEnumerable<object?>? nullInput = null;
+int[] nullResult = nullInput.ToArray<int>(); // Returns empty array []
 
-public class Customer
-{
-    public int Id { get; set; }
+// Handle null input for lists
+List<int> nullListResult = nullInput.ToList<int>(); // Returns empty list []
 
-    public string Name { get; set; } = string.Empty;
+// Handle null input for hash sets
+HashSet<int> nullHashSetResult = nullInput.ToHashSet<int>(); // Returns empty hash set []
 
-    public string Email { get; set; } = string.Empty;
-
-    public Order[] Orders { get; set; } = [];
-}
-
-public class Order
-{
-    public int Id { get; set; }
-
-    public decimal Amount { get; set; }
-
-    public DateTime Date { get; set; }
-}
+// Handle null input for immutable collections
+ImmutableArray<int> nullImmutableArray = nullInput.ToImmutableArray<int>(); // Returns empty immutable array
+ImmutableList<int> nullImmutableList = nullInput.ToImmutableList<int>(); // Returns empty immutable list
 ```
 
-### Working with Lookups
+### Handling Mixed Types and Null Elements
 
 ```csharp
-public class DataAnalyzer
-{
-    public ILookup<string, int> AnalyzeData(IEnumerable<object> data)
-    {
-        // Convert a collection of dynamic objects to a lookup
-        return data.ToLookup<dynamic, string, int, string, int>(
-            item => item.Category,
-            item => item.Value
-        );
-    }
-    
-    public Dictionary<string, double> CalculateAveragesByCategory(IEnumerable<object> data)
-    {
-        // Convert to lookup first
-        var lookup = data.ToLookup<dynamic, string, int, string, int>(
-            item => item.Category,
-            item => item.Value
-        );
-        
-        // Calculate averages
-        var result = new Dictionary<string, double>();
-        
-        foreach (var grouping in lookup)
-        {
-            result[grouping.Key] = grouping.Average();
-        }
-        
-        return result;
-    }
-}
+// Handle mixed types with parsing
+IEnumerable<object?> mixedInput = ["1", 2, "3.5", "not a number"];
+int[] mixedResult = mixedInput.ToArray<int>(); // Returns [1, 2, 3, 0]
+
+// Handle null elements in string conversion
+IEnumerable<object?> inputWithNulls = ["1", null, "3"];
+string?[] stringResult = inputWithNulls.ToArray<string>(); // Returns ["1", null, "3"]
+
+// Handle duplicate values in hash sets
+IEnumerable<object?> duplicates = ["1", "1", 1, "2"];
+HashSet<int> hashSetResult = duplicates.ToHashSet<int>(); // Returns HashSet with [1, 2]
 ```
 
-### Converting CSV Data
+## Performance Considerations
 
-```csharp
-public class CsvProcessor
-{
-    public List<SalesRecord> ProcessSalesData(string csvContent)
-    {
-        var lines = csvContent.Split('\n');
-        var salesRecords = new List<SalesRecord>();
-        
-        // Skip header
-        for (var i = 1; i < lines.Length; i++)
-        {
-            if (string.IsNullOrWhiteSpace(lines[i]))
-                continue;
-                
-            var columns = lines[i].Split(',');
-            
-            // Convert array of strings to strongly-typed object
-            salesRecords.Add(new SalesRecord
-            {
-                OrderId = columns[0].Parse<int>(),
-                ProductId = columns[1].Parse<int>(),
-                Quantity = columns[2].Parse<int>(),
-                UnitPrice = columns[3].Parse<decimal>(),
-                OrderDate = columns[4].Parse<DateTime>()
-            });
-        }
-        
-        return salesRecords;
-    }
-    
-    public Dictionary<int, List<SalesRecord>> GetSalesByProductId(string csvContent)
-    {
-        var salesRecords = ProcessSalesData(csvContent);
-        
-        // Group sales by product ID
-        var result = new Dictionary<int, List<SalesRecord>>();
-        
-        foreach (var record in salesRecords)
-        {
-            if (!result.TryGetValue(record.ProductId, out var records))
-            {
-                records = new List<SalesRecord>();
-                result[record.ProductId] = records;
-            }
-            
-            records.Add(record);
-        }
-        
-        return result;
-    }
-}
-
-public class SalesRecord
-{
-    public int OrderId { get; set; }
-
-    public int ProductId { get; set; }
-
-    public int Quantity { get; set; }
-
-    public decimal UnitPrice { get; set; }
-
-    public DateTime OrderDate { get; set; }
-}
-```
+- The library uses optimized implementations for different collection types
+- Type conversion is performed efficiently with minimal overhead
+- The implementation uses `DebuggerHidden` and `DebuggerStepThrough` attributes to improve debugging experience
+- Collection operations are designed to minimize memory allocations where possible
 
 
-## Implementation Notes
+## Implementation Details
 
-- All methods handle null values gracefully, returning empty collections for null inputs
-- The component uses the `Parse` and `Parses` methods from `YANUnmanaged` for type conversion
-- Dictionary and lookup methods filter the input collection to include only elements of the specified type
-- Immutable collection methods return empty immutable collections for null inputs
-- All methods are implemented as extension methods for easy chaining
-- The component supports both generic and non-generic collections, as well as arrays
-- Duplicate elements are preserved in arrays and lists, but removed in hash sets and sorted sets
-- Dictionary methods throw an exception if duplicate keys are encountered after parsing
-- Lookup methods preserve multiple elements with the same key
+- Extension methods are implemented in partial classes for better organization
+- Internal implementation methods are separated from the public API
+- The library uses nullable reference types for better null safety
+- All public methods are well-documented with XML comments
+- Type conversion logic handles edge cases gracefully
+
+
+## Collection Conversion Coverage
+
+The library provides comprehensive coverage of collection conversion operations:
+
+| Category | Functions |
+|----------|-----------|
+| **Array Conversion** | ToArray<T> |
+| **List Conversion** | ToList<T> |
+| **HashSet Conversion** | ToHashSet<T> |
+| **Dictionary Conversion** | ToDictionary<TSource, TKey, TValue, TKeyResult, TValueResult> |
+| **Lookup Conversion** | ToLookup<TSource, TKey, TElement, TKeyResult, TElementResult> |
+| **Immutable Array** | ToImmutableArray<T> |
+| **Immutable List** | ToImmutableList<T> |
+| **Immutable HashSet** | ToImmutableHashSet<T> |
+| **Immutable Dictionary** | ToImmutableDictionary<TSource, TKey, TValue, TKeyResult, TValueResult> |
+| **Immutable SortedDictionary** | ToImmutableSortedDictionary<TSource, TKey, TValue, TKeyResult, TValueResult> |
+| **Immutable SortedSet** | ToImmutableSortedSet<T> |
+| **Immutable Stack** | ToImmutableStack<T> |
+| **Immutable Queue** | ToImmutableQueue<T> |
+| **Non-Generic Collection Support** | Extension methods for IEnumerable |
+| **Params Array Support** | Static methods with params object[] parameters |
+
+
+## Technical Details
+
+- **Collection Conversion**: Implements specialized methods for converting between collection types
+- **Type Conversion**: Uses `Convert.ChangeType()` and custom parsing for type conversion during collection processing
+- **LINQ Integration**: Builds upon LINQ methods for efficient collection processing
+- **Immutable Collection Support**: Integrates with `System.Collections.Immutable` for immutable collection types
+- **Dictionary Key Generation**: Implements key selection and validation for dictionary conversion
+- **Duplicate Key Handling**: Includes strategies for handling duplicate keys in dictionary conversion
+- **Null Element Handling**: Properly processes null elements during collection conversion
+- **Extension Method Pattern**: Implements all functionality as extension methods for better integration with existing code
+- **Memory Efficiency**: Optimizes collection operations to minimize memory allocations
