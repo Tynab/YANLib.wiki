@@ -1,398 +1,180 @@
-### YANObject Component
-
-The `YANObject` component is part of the YANLib library, providing a comprehensive set of utilities for object operations, validation, and manipulation in .NET applications.
+### YANObject - Object Utility Library
 
 
 ## Overview
 
-YANObject offers extension methods for checking object state, comparing objects, and manipulating object properties. It includes methods for determining if objects are null, have default values, or if their properties meet certain conditions. The component also provides utilities for working with collections of objects and for manipulating object properties.
+`YANObject` is a comprehensive utility library that provides extension methods for object operations and validations in C# applications. It offers a wide range of methods for checking null values, default values, property states, and manipulating objects and collections.
 
 
-## Key Features
+## Features
 
-### Object State Validation
+The library is organized into several functional categories:
 
-Check if objects are null or have default values:
+### Basic Object Operations
 
-```csharp
-// Check if an object is null
-object? obj = null;
-bool isNull = obj.IsNull(); // Returns true
+- **Null Checking**: Determine if objects are null or not null
+- **Default Value Checking**: Check if values match their type's default value
+- **Null/Default Combined Checking**: Verify if objects are null or have default property values
+- **Collection Emptiness**: Check if collections are null or empty
 
-// Check if an object is not null
-object? obj2 = new();
-bool isNotNull = obj2.IsNotNull(); // Returns true
+### Collection Operations
 
-// Check if a value has its default value
-int value = 0;
-bool isDefault = value.IsDefault(); // Returns true
+- **Null Checking**: Methods to check if all or any elements in a collection are null
+- **Default Value Checking**: Determine if all or any elements have default values
+- **Combined Checks**: Methods that combine null and default value checks for collections
 
-// Check if a value does not have its default value
-int value2 = 42;
-bool isNotDefault = value2.IsNotDefault(); // Returns true
-```
+### Property Operations
 
-### Collection Validation
-
-Check if collections are null, empty, or contain elements with specific properties:
-
-```csharp
-// Check if a collection is null or empty
-IEnumerable<int>? numbers = null;
-bool isNullEmpty = numbers.IsNullEmpty(); // Returns true
-
-// Check if a collection is not null and not empty
-IEnumerable<int> numbers2 = [1, 2, 3];
-bool isNotNullEmpty = numbers2.IsNotNullEmpty(); // Returns true
-
-// Check if all elements in a collection are null
-IEnumerable<string?> strings = [null, null, null];
-bool allNull = strings.AllNull(); // Returns true
-
-// Check if any element in a collection is null
-IEnumerable<string?> strings2 = ["test", null, "example"];
-bool anyNull = strings2.AnyNull(); // Returns true
-```
-
-### Property Validation
-
-Check if object properties have default values or meet specific conditions:
-
-```csharp
-// Check if all properties of an object have default values
-var person = new Person(); // All properties have default values
-bool allDefault = person.AllPropertiesDefault(); // Returns true
-
-// Check if any property of an object does not have its default value
-var person2 = new Person { Name = "John" };
-bool anyNotDefault = person2.AnyPropertiesNotDefault(); // Returns true
-
-// Check if specific properties of an object have default values
-var person3 = new Person { Name = "John", Age = 0 };
-bool ageDefault = person3.AllPropertiesDefault(["Age"]); // Returns true
-```
+- **Property Default Checking**: Check if all or any properties of an object have default values
+- **Property Selection**: Perform checks on specific named properties
+- **Collection Property Checks**: Apply property checks across collections of objects
 
 ### Object Manipulation
 
-Manipulate object properties and create copies:
-
-```csharp
-// Change the time zone of all DateTime properties in an object
-var event = new Event { 
-    Title = "Meeting", 
-    StartTime = new DateTime(2023, 1, 1, 12, 0, 0, DateTimeKind.Utc) 
-};
-
-var localEvent = event.ChangeTimeZoneAllProperty(0, 7); // Convert from UTC to UTC+7
-
-// Create a shallow copy of an object
-var original = new Person { Name = "John", Age = 30 };
-var copy = original.Copy(); // Creates a new Person with the same property values
-```
+- **Time Zone Conversion**: Change time zones for all DateTime properties in objects or collections
+- **Object Copying**: Create shallow copies of objects
 
 
 ## Usage Examples
 
-### Basic Object Validation
+### Basic Object Operations
 
 ```csharp
-public class DataValidator
-{
-    public bool IsValidData(object? data)
-    {
-        // Check if data is not null
-        if (data.IsNull())
-        {
-            return false;
-        }
-        
-        // For string data, check if it's not empty
-        if (data is string str)
-        {
-            return !str.IsNullOrEmpty();
-        }
-        
-        // For numeric data, check if it's not the default value
-        if (data is int intValue)
-        {
-            return intValue.IsNotDefault();
-        }
-        
-        // For complex objects, check if any property has a non-default value
-        return data.AnyPropertiesNotDefault();
-    }
-}
+// Null checking
+object? obj = null;
+bool isNull = obj.IsNull();      // Returns true
+bool isNotNull = obj.IsNotNull(); // Returns false
+
+// Default value checking
+int value = 0;
+bool isDefault = value.IsDefault();      // Returns true
+bool isNotDefault = value.IsNotDefault(); // Returns false
+
+// Combined null/default checking
+TestClass? testObj = new TestClass();
+bool isNullDefault = testObj.IsNullDefault();      // Returns true if null or all properties are default
+bool isNotNullDefault = testObj.IsNotNullDefault(); // Returns true if not null and has non-default properties
+
+// Collection emptiness
+IEnumerable<int>? collection = new List<int>();
+bool isNullEmpty = collection.IsNullEmpty();      // Returns true if null or empty
+bool isNotNullEmpty = collection.IsNotNullEmpty(); // Returns true if not null and not empty
 ```
 
-### Working with Collections
+### Collection Operations
 
 ```csharp
-public class CollectionProcessor
-{
-    public List<T> FilterValidItems<T>(IEnumerable<T?> items) where T : class
-    {
-        // Skip null or default items
-        return items
-            .Where(item => item.IsNotNull() && item.AnyPropertiesNotDefault())
-            .ToList();
-    }
-    
-    public bool AreAllItemsValid<T>(IEnumerable<T?> items) where T : class
-    {
-        // Check if all items are not null and have all required properties set
-        return items.AllNotNull() && items.AllPropertiesNotDefaults(["Name", "Id"]);
-    }
-    
-    public void ProcessItems<T>(IEnumerable<T?> items) where T : class
-    {
-        // Skip processing if collection is null or empty
-        if (items.IsNullEmpty())
-        {
-            return;
-        }
-        
-        foreach (var item in items)
-        {
-            // Skip null items
-            if (item.IsNull())
-            {
-                continue;
-            }
-            
-            // Process only items with non-default values
-            if (item.AnyPropertiesNotDefault())
-            {
-                // Process item
-            }
-        }
-    }
-}
+// Check if all elements are null
+IEnumerable<object?> collection = new object?[] { null, null, null };
+bool allNull = collection.AllNull(); // Returns true
+
+// Check if any element is null
+IEnumerable<object?> mixedCollection = new object?[] { new object(), null, new object() };
+bool anyNull = mixedCollection.AnyNull(); // Returns true
+
+// Check if all elements are not null
+IEnumerable<object?> nonNullCollection = new object?[] { new object(), new object(), new object() };
+bool allNotNull = nonNullCollection.AllNotNull(); // Returns true
+
+// Check if all elements have default values
+IEnumerable<int> defaultCollection = new int[] { 0, 0, 0 };
+bool allDefault = defaultCollection.AllDefault(); // Returns true
+
+// Check if any element has a non-default value
+IEnumerable<int> mixedDefaultCollection = new int[] { 0, 1, 0 };
+bool anyNotDefault = mixedDefaultCollection.AnyNotDefault(); // Returns true
 ```
 
-### Form Validation
+### Property Operations
 
 ```csharp
-public class FormValidator
+// Check if all properties have default values
+var obj = new TestClass();
+bool allPropsDefault = obj.AllPropertiesDefault(); // Returns true if all properties have default values
+
+// Check if any property has a non-default value
+var objWithValue = new TestClass { StringProperty = "test" };
+bool anyPropNotDefault = objWithValue.AnyPropertiesNotDefault(); // Returns true
+
+// Check specific properties
+var objWithMixedValues = new TestClass { StringProperty = "test", IntProperty = 0 };
+bool specificPropDefault = objWithMixedValues.AllPropertiesDefault(["IntProperty"]); // Returns true
+
+// Check properties across a collection
+IEnumerable<TestClass?> objCollection = new TestClass?[] 
 {
-    public bool IsFormComplete(UserForm form)
-    {
-        // Check if form is not null
-        if (form.IsNull())
-        {
-            return false;
-        }
-        
-        // Check if all required fields are filled (not default)
-        return form.AllPropertiesNotDefault(["Username", "Email", "Password"]);
-    }
-    
-    public List<string> GetEmptyRequiredFields(UserForm form)
-    {
-        var emptyFields = new List<string>();
-        
-        if (form.IsNull())
-        {
-            return ["All fields are required"];
-        }
-        
-        // Check each required field
-        if (form.Username.IsNullOrEmpty())
-        {
-            emptyFields.Add("Username");
-        }
-        
-        if (form.Email.IsNullOrEmpty())
-        {
-            emptyFields.Add("Email");
-        }
-        
-        if (form.Password.IsNullOrEmpty())
-        {
-            emptyFields.Add("Password");
-        }
-        
-        return emptyFields;
-    }
-}
+    new TestClass { StringProperty = "test1" },
+    new TestClass { StringProperty = "test2" }
+};
 
-public class UserForm
-{
-    public string? Username { get; set; }
-
-    public string? Email { get; set; }
-
-    public string? Password { get; set; }
-
-    public string? PhoneNumber { get; set; } // Optional
-
-    public string? Address { get; set; } // Optional
-}
+bool allCollectionPropsNotDefault = objCollection.AllPropertiesNotDefaults(["StringProperty"]); // Returns true
 ```
 
-### Data Transfer Object (DTO) Validation
+### Object Manipulation
 
 ```csharp
-public class DtoValidator
+// Change time zone for DateTime properties
+var dateObj = new TestClass
 {
-    public bool IsValidForCreation<T>(T dto) where T : class
-    {
-        // For creation, all required properties should not have default values
-        return dto.IsNotNull() && dto.AllPropertiesNotDefault(GetRequiredProperties<T>());
-    }
-    
-    public bool IsValidForUpdate<T>(T dto) where T : class
-    {
-        // For update, at least one property should not have default value
-        return dto.IsNotNull() && dto.AnyPropertiesNotDefault();
-    }
-    
-    private string[] GetRequiredProperties<T>() where T : class
-    {
-        // This could be implemented using reflection or a predefined mapping
-        return typeof(T).Name switch
-        {
-            "UserDto" => ["Username", "Email"],
-            "ProductDto" => ["Name", "Price"],
-            "OrderDto" => ["OrderDate", "CustomerId"],
-            _ => []
-        };
-    }
-}
-```
+    DateProperty = new DateTime(2023, 1, 1, 12, 0, 0, DateTimeKind.Utc),
+    StringProperty = "test"
+};
 
-### Working with DateTime Properties
+var convertedObj = dateObj.ChangeTimeZoneAllProperty(0, 7); // Convert from UTC to UTC+7
 
-```csharp
-public class DateTimeProcessor
+// Create a shallow copy of an object
+var original = new TestClass
 {
-    public T ConvertToLocalTime<T>(T entity, int sourceTimezoneOffset = 0) where T : class, new()
-    {
-        // Get local timezone offset
-        var localOffset = TimeZoneInfo.Local.GetUtcOffset(DateTime.UtcNow).Hours;
-        
-        // Convert all DateTime properties from source timezone to local timezone
-        return entity.ChangeTimeZoneAllProperty(sourceTimezoneOffset, localOffset);
-    }
-    
-    public List<T> ConvertAllToUtc<T>(List<T> entities) where T : class, new()
-    {
-        // Convert all DateTime properties in all entities to UTC
-        return entities.ChangeTimeZoneAllProperties(null, 0).ToList();
-    }
-    
-    public bool IsDateRangeValid<T>(T entity) where T : class
-    {
-        // Check if entity has StartDate and EndDate properties
-        var properties = typeof(T).GetProperties();
-        var startDateProp = properties.FirstOrDefault(p => p.Name == "StartDate");
-        var endDateProp = properties.FirstOrDefault(p => p.Name == "EndDate");
-        
-        if (startDateProp == null || endDateProp == null)
-        {
-            return false;
-        }
-        
-        // Get property values
-        var startDate = startDateProp.GetValue(entity) as DateTime?;
-        var endDate = endDateProp.GetValue(entity) as DateTime?;
-        
-        // Check if both dates are set and start date is before end date
-        return startDate.HasValue && endDate.HasValue && startDate.Value < endDate.Value;
-    }
-}
-```
+    DateProperty = new DateTime(2023, 1, 1),
+    StringProperty = "test",
+    IntProperty = 42
+};
 
-### Object Cloning
-
-```csharp
-public class ObjectCloner
-{
-    public T CreateCopy<T>(T original) where T : new()
-    {
-        if (original.IsNull())
-        {
-            return new T();
-        }
-        
-        return original.Copy();
-    }
-    
-    public List<T> CreateCopies<T>(List<T> originals) where T : new()
-    {
-        if (originals.IsNullEmpty())
-        {
-            return [];
-        }
-        
-        return originals.Select(item => item.Copy()).ToList();
-    }
-    
-    public T CreateModifiedCopy<T>(T original, Action<T> modifier) where T : new()
-    {
-        if (original.IsNull())
-        {
-            return new T();
-        }
-        
-        var copy = original.Copy();
-
-        modifier(copy);
-
-        return copy;
-    }
-}
-```
-
-### Default Value Detection
-
-```csharp
-public class DefaultValueDetector
-{
-    public bool HasOnlyDefaultValues<T>(T obj) where T : class
-    {
-        return obj.IsNull() || obj.AllPropertiesDefault();
-    }
-    
-    public bool HasAnyDefaultValues<T>(T obj, params string[] propertyNames) where T : class
-    {
-        return obj.IsNull() || obj.AnyPropertiesDefault(propertyNames);
-    }
-    
-    public List<string> GetPropertiesWithDefaultValues<T>(T obj) where T : class
-    {
-        if (obj.IsNull())
-        {
-            return [];
-        }
-        
-        var result = new List<string>();
-        var properties = typeof(T).GetProperties();
-        
-        foreach (var property in properties)
-        {
-            var value = property.GetValue(obj);
-            var defaultValue = property.PropertyType.IsValueType ? 
-                Activator.CreateInstance(property.PropertyType) : 
-                null;
-                
-            if (Equals(value, defaultValue))
-            {
-                result.Add(property.Name);
-            }
-        }
-        
-        return result;
-    }
-}
+var copy = original.Copy(); // Creates a new instance with the same property values
 ```
 
 
-## Implementation Notes
+## Performance Considerations
 
-- All methods handle null values gracefully, typically returning `false` for validation methods when the input is null
-- The component uses reflection to access object properties, with results cached for better performance
-- Collection methods have overloads for both `IEnumerable<T>` and array parameters
-- Property validation methods can check all properties or a specific subset of properties
-- The `ChangeTimeZoneAllProperty` method recursively processes nested objects and collections
-- For large collections (over 1000 items), parallel processing is used for better performance
-- The `Copy` method creates a shallow copy of an object, copying only the property values, not the referenced objects
+- The library uses caching for property reflection to improve performance
+- For large collections (>1000 items), parallel processing is automatically used for time zone conversion
+- The implementation uses `DebuggerHidden` and `DebuggerStepThrough` attributes to improve debugging experience
+
+
+## Implementation Details
+
+- Extension methods are implemented in partial classes for better organization
+- Internal implementation methods are separated from the public API
+- The library uses nullable reference types for better null safety
+- All public methods are well-documented with XML comments
+
+
+## Object Operations Coverage
+
+The library provides comprehensive coverage of object operations:
+
+| Category | Functions |
+|----------|-----------|
+| **Null Checking** | IsNull, IsNotNull |
+| **Default Value Checking** | IsDefault, IsNotDefault |
+| **Combined Checking** | IsNullDefault, IsNotNullDefault |
+| **Collection Checking** | IsNullEmpty, IsNotNullEmpty |
+| **Collection Null Operations** | AllNull, AnyNull, AllNotNull, AnyNotNull |
+| **Collection Default Operations** | AllDefault, AnyDefault, AllNotDefault, AnyNotDefault |
+| **Collection Combined Operations** | AllNullDefault, AnyNullDefault, AllNotNullDefault, AnyNotNullDefault |
+| **Property Operations** | AllPropertiesDefault, AnyPropertiesDefault, AllPropertiesNotDefault, AnyPropertiesNotDefault |
+| **Collection Property Operations** | AllPropertiesDefaults, AnyPropertiesDefaults, AllPropertiesNotDefaults, AnyPropertiesNotDefaults |
+| **Object Manipulation** | ChangeTimeZoneAllProperty, Copy |
+
+
+## Technical Details
+
+- **Reflection Usage**: Uses reflection to access and evaluate object properties
+- **Property Caching**: Implements caching of property information to improve performance
+- **Default Value Comparison**: Uses `EqualityComparer<T>.Default` for type-safe default value comparison
+- **Null Propagation**: Implements null-safe property access throughout the API
+- **Collection Processing**: Processes collections of objects with property evaluation
+- **DateTime Handling**: Includes specialized handling for DateTime properties
+- **Object Copying**: Implements shallow copying of objects using reflection
+- **Extension Method Pattern**: Implements all functionality as extension methods for better integration with existing code
+- **Memory Efficiency**: Optimizes reflection operations to minimize memory allocations
