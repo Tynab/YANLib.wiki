@@ -253,7 +253,7 @@ The Snowflake algorithm generates 64-bit IDs with the following default structur
 With customizable bit allocation, you can adjust the distribution of the 23 bits (excluding the 41-bit timestamp) to suit your specific needs:
 
 | Scenario | Worker ID Bits | Datacenter ID Bits | Sequence Bits | Worker Range | Datacenter Range | Sequence Range
-|-----|-----|-----|-----
+|-----|-----|-----|-----|-----|-----|-----
 | Default | 5 | 5 | 13 | 0-31 | 0-31 | 0-8,191
 | More Distributed | 10 | 10 | 3 | 0-1,023 | 0-1,023 | 0-7
 | High Volume | 2 | 2 | 19 | 0-3 | 0-3 | 0-524,287
