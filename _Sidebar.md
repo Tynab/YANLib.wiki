@@ -26,3 +26,4 @@
 ## Advanced
 
 * [YANExpression](YANExpression)
+* [SnowflakeID](SnowflakeID)
